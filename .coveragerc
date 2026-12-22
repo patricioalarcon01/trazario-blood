@@ -1,0 +1,12 @@
+[run]
+branch = True
+source = .
+omit =
+    test_*.py
+    conftest.py
+    .venv/*
+    venv/*
+    */site-packages/*
+[report]
+precision = 2
+show_missing = True
