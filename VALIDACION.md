@@ -52,6 +52,61 @@ python -m coverage json
 
 Cambiar la URI de ejemplo por una propia. BANCO_DB selecciona la persistencia de la aplicación y PG_PRUEBAS controla los ensayos. La evaluación interactiva usa SQLite temporal por diseño. Durante pytest con PG_PRUEBAS se sustituye el almacenamiento de cada escenario por un esquema PostgreSQL temporal.
 
-## Automatización
+## Automatización e integración continua
 
-El [flujo de integración](.github/workflows/pruebas.yml) prepara ambos motores, verifica cobertura combinada, ejecuta la carga y realiza una comprobación de Compose. Se validó la sintaxis del flujo con actionlint 1.7.7 y se ejecutó docker-compose config con Compose 2.26.1. Docker Compose no pudo iniciar los contenedores porque el entorno denegó la conexión al motor. GitHub Actions quedó pendiente de ejecución remota. El flujo exige al menos 95 % por separado en líneas y ramas, ejecuta pruebas HTTP en ambos motores y verifica el arranque de los contenedores. Los resultados de PostgreSQL provienen de un servidor local real iniciado fuera de Docker.
+El proyecto incorpora un flujo de integración continua mediante GitHub Actions que permite verificar automáticamente el funcionamiento de la solución ante modificaciones del repositorio.
+
+El flujo se ejecutó exitosamente en dos oportunidades consecutivas el 22 de diciembre de 2026 sobre la rama principal, incluyendo la construcción y ejecución de los servicios mediante Docker Compose.
+
+### Validaciones automatizadas
+
+- Instalación de Python y dependencias del proyecto.
+- Ejecución de 109 pruebas automatizadas sobre SQLite.
+- Ejecución de 109 pruebas automatizadas sobre PostgreSQL.
+- Pruebas de carga, concurrencia e idempotencia.
+- Pruebas HTTP mediante dos procesos independientes.
+- Verificación de cobertura mínima del 95 % en líneas y ramas por separado.
+- Validación de la configuración de Docker Compose.
+- Construcción y ejecución de contenedores.
+- Verificación de conectividad entre FastAPI y PostgreSQL.
+- Comprobación de los siete criterios de aceptación.
+- Validación del escenario de defensa del Build Day.
+- Comprobación del simulador de impacto operacional.
+- Generación de evidencias de ejecución.
+
+### Evidencia de ejecución remota
+
+| Ejecución | Commit | Resultado |
+|---|---|---|
+| Integración continua y pruebas automatizadas | 49afdd7 | Exitosa |
+| Documentación técnica e interoperabilidad sanitaria | 5796144 | Exitosa |
+
+La primera ejecución completó satisfactoriamente el proceso de validación en 3 minutos y 7 segundos.
+
+### Resultados de validación
+
+| Indicador | Resultado |
+|---|---:|
+| Pruebas aprobadas por motor | 109 |
+| Pruebas fallidas | 0 |
+| Cobertura combinada de líneas | 99,79 % |
+| Cobertura combinada de ramas | 98,59 % |
+| Cobertura conjunta de líneas y ramas | 99,52 % |
+| Asignaciones duplicadas observadas | 0 |
+| Validación de Docker Compose | Exitosa |
+| Integración continua | Exitosa |
+
+Los porcentajes detallados de cobertura corresponden a los informes locales incluidos en el repositorio. Las ejecuciones de GitHub Actions comprobaron adicionalmente el cumplimiento de los umbrales de cobertura establecidos y el funcionamiento de los servicios en un entorno independiente.
+
+La validación contempla tanto la ejecución local con SQLite y PostgreSQL como la ejecución automatizada mediante contenedores en GitHub Actions.
+
+### Evidencia técnica
+
+- [Configuración del flujo de integración continua](.github/workflows/pruebas.yml)
+- [Historial de ejecuciones de GitHub Actions](https://github.com/patricioalarcon01/trazario-blood/actions)
+- [Cobertura combinada](informes/cobertura.txt)
+- [Métricas de cobertura](informes/metricas.json)
+- [Configuración Docker Compose](compose.yaml)
+- [Dockerfile](Dockerfile)
+
+Los resultados obtenidos respaldan la reproducibilidad y consistencia funcional del prototipo dentro del alcance académico definido por el desafío.
