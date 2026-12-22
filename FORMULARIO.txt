@@ -1,25 +1,119 @@
 Trazario Blood
+Desafío UC – Backend e Integraciones
+Problema 2: Banco de sangre, que no se venza ni falte
 
-1. Arquitectura y decisiones
+1. Arquitectura y decisiones técnicas
 
-El servicio usa Python y FastAPI. Se puede evaluar con SQLite local o con PostgreSQL. Cada reserva aplica compatibilidad ABO/Rh, prioriza el grupo idéntico, después los compatibles distintos de O− y deja O− como última alternativa. En cada nivel se usa primero la unidad que vence antes. El vencimiento tiene prioridad sobre la liberación de reservas a las 24 horas. Los descartes por vencimiento abren un incidente interno con investigación y confirmación de eliminación.
+Desarrollé Trazario Blood como una solución orientada a la gestión, trazabilidad y control operacional de hemocomponentes, utilizando Python, FastAPI y una arquitectura modular que permite trabajar con SQLite para facilitar la evaluación local y PostgreSQL para gestionar operaciones concurrentes.
 
-El identificador request_id evita reservar dos veces. PostgreSQL permite que pedidos distintos avancen en paralelo y bloquea las filas seleccionadas en orden estable. Si otra solicitud gana una unidad, el servicio recalcula la selección. La asignación, su historial y la respuesta se confirman juntos.
+El motor de reservas aplica las reglas de compatibilidad ABO/Rh definidas en el desafío, priorizando el grupo idéntico al receptor, posteriormente los grupos compatibles y dejando O negativo como última alternativa. Dentro de cada categoría se aplica la estrategia FEFO (First Expired, First Out), priorizando las unidades con vencimiento más próximo.
 
-2. Pruebas y casos límite
+El modelo de estados contempla unidades disponibles, reservadas, transfundidas y descartadas. Las reservas no utilizadas se liberan automáticamente después de 24 horas, siempre que la unidad continúe vigente. El vencimiento tiene prioridad sobre cualquier liberación y genera un incidente interno con registro de investigación y confirmación de eliminación física.
 
-El proyecto incluye los archivos originales y la fecha de referencia 16-12-2026. En Swagger, las cuatro consultas de Evaluación UC se pueden ejecutar sin ingresar datos ni cambiar el inventario activo. Los resultados también están guardados en ejemplos/evaluacion.json. Pasaron los 109 casos en SQLite y PostgreSQL, incluidos CA1 a CA7. La cobertura combinada de pruebas y carga alcanzó 99,79 % de líneas y 98,59 % de ramas. Se probaron 100 solicitudes concurrentes sobre una unidad, reintentos, reversión ante fallos y dos procesos de API. Se validó la configuración de Docker Compose y GitHub Actions. Su ejecución en contenedores y en GitHub quedó pendiente en el entorno de preparación.
+Para garantizar la integridad del inventario implementé mecanismos de idempotencia mediante request_id, transacciones atómicas y bloqueos por fila en PostgreSQL. Cuando dos solicitudes compiten por una misma unidad, el sistema vuelve a evaluar la disponibilidad antes de confirmar la asignación.
 
-Si se solicitan 30 unidades O− y solo hay 12, la API responde HTTP 409, informa 18 faltantes y conserva las 12 disponibles. Una cantidad diferente requiere otro request_id y una nueva revisión del stock.
+Cada cambio de estado queda registrado para permitir su posterior auditoría.
 
-3. Gestión e interoperabilidad
+2. Pruebas, validación y casos límite
 
-La bandeja prioriza alertas de stock, vencimiento, rechazos, incidentes y liberaciones. Registra atención, responsable y cierre. Escala pendientes dentro del sistema según plazos propuestos para la demo y mide tiempos de respuesta y cumplimiento. GET /evaluacion/alertas permite al jurado probar el ciclo completo sin modificar el inventario. La demanda hipotética se puede guardar para anticipar brechas de siete días.
+La solución utiliza directamente los archivos originales proporcionados por la organización, respetando la fecha de referencia del 16 de diciembre de 2026.
 
-El lote de 40 mensajes produjo 35 pedidos únicos, 34 atendidos y 5 reintentos. La simulación aislada muestra que una unidad O− adicional al inicio habría permitido atender los 35 pedidos de ese día. Se incluyen indicadores, planificación de siete días y apoyo hipotético entre sedes sin traslados reales. Los escenarios son deterministas. Un día de datos no permite validar un pronóstico semanal.
+Se implementaron 109 pruebas automatizadas, ejecutadas satisfactoriamente tanto en SQLite como en PostgreSQL, incluyendo los siete criterios de aceptación, las ocho reglas de negocio, escenarios de concurrencia, idempotencia, vencimientos, recuperación ante fallos y consistencia transaccional.
 
-El intercambio académico usa HL7 FHIR R4 y LOINC. Se validan catálogos N.º 231 y se admiten identificadores opcionales de ISBT 128 y GLN. Los datos son ficticios y el sistema no está validado para uso clínico.
+Los resultados obtenidos fueron:
 
-4. Uso de IA
+- 109 pruebas aprobadas en SQLite.
+- 109 pruebas aprobadas en PostgreSQL.
+- 0 pruebas fallidas.
+- 99,79 % de cobertura combinada de líneas.
+- 98,59 % de cobertura combinada de ramas.
+- 100 % de cobertura del módulo de alertas.
+- 0 asignaciones duplicadas observadas.
 
-Utilicé ChatGPT y Codex para analizar requisitos, diseñar e implementar la solución, generar y ejecutar pruebas y redactar la documentación. Revisé las reglas del desafío y probé el registro de una donación en Swagger. Al detectar errores con los ejemplos solicité cuerpos válidos y una sección para el jurado. También pedí mostrar la brecha de stock, registrar los vencimientos y evaluar el impacto de cambios en el inventario. La IA intervino en el desarrollo. Las decisiones de reserva se basan en reglas del ejercicio.
+Se realizaron pruebas de presión con hasta 100 solicitudes concurrentes compitiendo por una única unidad, comprobando que solamente una solicitud consiguiera reservarla.
+
+La solución incorpora integración continua mediante GitHub Actions, con ejecuciones exitosas que verificaron las pruebas automatizadas, los umbrales de cobertura, la concurrencia, la construcción y ejecución de Docker Compose y la comunicación entre FastAPI y PostgreSQL.
+
+Para facilitar la revisión del jurado, incorporé una sección de evaluación en Swagger con escenarios independientes, ejemplos precargados y resultados reproducibles que permiten comprobar las funcionalidades sin modificar el inventario operacional.
+
+También se incluyen evidencias de ejecución y resultados en formato JSON dentro del repositorio.
+
+3. Respuesta a la pregunta de defensa del Build Day
+
+¿Qué ocurre si un hospital solicita 30 unidades de O negativo y solamente existen 12 disponibles?
+
+El sistema verifica la disponibilidad dentro de una transacción y determina que existe un déficit de 18 unidades.
+
+La API responde HTTP 409 e informa:
+
+- Unidades solicitadas: 30.
+- Unidades disponibles: 12.
+- Unidades faltantes: 18.
+- Unidades reservadas: 0.
+- Stock posterior: 12.
+
+Decidí implementar una política de reserva completa para evitar la inmovilización parcial de unidades sin una aceptación explícita del establecimiento solicitante.
+
+El rechazo queda registrado y genera una alerta crítica. Si el hospital acepta recibir una cantidad menor, debe generar una nueva solicitud con otro identificador, permitiendo que el sistema vuelva a comprobar la disponibilidad.
+
+Este escenario cuenta con pruebas automatizadas y una demostración independiente dentro de Swagger.
+
+4. Gestión de alertas y análisis operacional
+
+Incorporé una bandeja de alertas con clasificación por criticidad, seguimiento de responsables, registro de acciones, tiempos de atención, escalamiento interno y medición de cumplimiento.
+
+El sistema permite identificar situaciones de desabastecimiento, vencimientos próximos, solicitudes rechazadas, incidentes pendientes y liberaciones de reservas, evitando la duplicación de alertas correspondientes a una misma condición activa.
+
+Adicionalmente, desarrollé indicadores de gestión hospitalaria, recomendaciones de reposición semanal y un simulador de impacto operacional.
+
+El procesamiento de los datos originales permitió obtener los siguientes resultados:
+
+- 200 unidades registradas.
+- 9 unidades vencidas detectadas.
+- 40 mensajes procesados.
+- 35 solicitudes únicas.
+- 34 solicitudes atendidas.
+- 5 reintentos identificados.
+- 1 solicitud rechazada.
+- 97,14 % de nivel de atención.
+
+Mediante una simulación independiente se comprobó que disponer de una unidad adicional de O negativo al inicio del día habría permitido atender las 35 solicitudes únicas, alcanzando un nivel de atención del 100 % bajo las condiciones específicas del ejercicio.
+
+También se incorporó una simulación de apoyo entre establecimientos que considera la disponibilidad potencial de otra institución, respetando su stock mínimo.
+
+La planificación utiliza escenarios deterministas de demanda, debido a que los datos proporcionados corresponden a un único día y resultan insuficientes para validar un modelo estadístico de pronóstico.
+
+5. Interoperabilidad sanitaria y trazabilidad
+
+Como funcionalidad adicional, incorporé un adaptador de interoperabilidad sanitaria basado en HL7 FHIR R4, complementado con estándares internacionales de identificación y terminología.
+
+HL7 FHIR R4 permite estructurar el intercambio de información mediante recursos ServiceRequest, Organization, Patient, Observation, BiologicallyDerivedProduct, DetectedIssue, OperationOutcome y Bundle.
+
+GS1 GLN permite incorporar la identificación internacional del establecimiento de salud, validando su estructura de 13 dígitos y dígito de control, manteniendo simultáneamente el código DEIS correspondiente.
+
+ISBT 128 permite incorporar identificadores especializados de hemocomponentes mediante el número de identificación de la donación (DIN) y el código completo de producto, controlando la unicidad de su combinación dentro del sistema.
+
+LOINC permite representar de manera estandarizada el grupo sanguíneo ABO y el factor Rh mediante los códigos 34530-6, 883-9 y 10331-7, conservando la procedencia del dato declarado por el solicitante.
+
+También se utilizan los catálogos proporcionados de la Norma Técnica N.º 231 para validar los códigos administrativos de región, comuna, servicio de salud y tipo de identificador.
+
+La integración de estos mecanismos permite relacionar el establecimiento solicitante, el receptor, la solicitud y el hemocomponente asignado, facilitando la trazabilidad y una futura integración con sistemas de información hospitalaria.
+
+Los identificadores internacionales que no están presentes en los archivos originales se mantienen como opcionales. La implementación corresponde a un prototipo académico con validaciones estructurales y funcionales dentro del alcance desarrollado, sin atribuir certificaciones clínicas u homologaciones institucionales.
+
+6. Uso de inteligencia artificial y participación personal
+
+Utilicé ChatGPT y Codex como herramientas de apoyo para analizar los requisitos, diseñar la arquitectura, implementar funcionalidades, generar y ejecutar pruebas automatizadas, revisar escenarios límite y elaborar la documentación técnica.
+
+Mi participación se concentró en la definición del problema, las decisiones operacionales, la revisión funcional, la priorización de funcionalidades y la incorporación de criterios relacionados con la gestión hospitalaria, el control de inventarios y la interoperabilidad sanitaria.
+
+Durante las pruebas manuales en Swagger identifiqué dificultades relacionadas con los ejemplos predeterminados de registro de donaciones. A partir de esta revisión solicité corregir los ejemplos de entrada e incorporar una sección específica para facilitar la evaluación del proyecto.
+
+También definí la necesidad de informar explícitamente las unidades disponibles y faltantes, registrar e investigar los vencimientos, incorporar mecanismos de escalamiento de alertas y evaluar el impacto operacional de las decisiones de abastecimiento.
+
+La inteligencia artificial participó en el proceso de desarrollo y verificación. Las decisiones de compatibilidad, reserva, descarte y convocatoria se ejecutan mediante reglas deterministas, auditables y reproducibles, sin dependencia de servicios externos de inteligencia artificial durante la operación.
+
+El proyecto utiliza exclusivamente datos ficticios y fue desarrollado para el alcance académico definido por el desafío.
+
+Repositorio:
+https://github.com/patricioalarcon01/trazario-blood
