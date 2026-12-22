@@ -1,0 +1,4 @@
+Comprobación adicional con fhir.resources 6.1.0 / FHIR 4.0.1
+ejemplos/inventario.json Bundle OK
+ejemplos/reserva.json Bundle OK
+ejemplos/solicitud.json ServiceRequest OK

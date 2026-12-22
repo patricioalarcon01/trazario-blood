@@ -1,0 +1,183 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:520ab5cf-ef9e-522c-8b59-6ec6cc110451",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "520ab5cf-ef9e-522c-8b59-6ec6cc110451",
+        "identifier": [
+          {
+            "system": "https://trazario.example/uc/id/deis-ficticio",
+            "value": "999003"
+          }
+        ],
+        "name": "Hospital Aurora (ficticio)"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a1477f3a-a5aa-5457-8d62-e9f343830da4",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "a1477f3a-a5aa-5457-8d62-e9f343830da4",
+        "identifier": [
+          {
+            "system": "https://trazario.example/uc/id/historia",
+            "value": "PAC-1"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4689d327-8045-5c00-a02e-83fbb9d02056",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "4689d327-8045-5c00-a02e-83fbb9d02056",
+        "status": "unknown",
+        "subject": {
+          "reference": "urn:uuid:a1477f3a-a5aa-5457-8d62-e9f343830da4"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "34530-6"
+            }
+          ]
+        },
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "883-9"
+                }
+              ]
+            },
+            "valueString": "A"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "10331-7"
+                }
+              ]
+            },
+            "valueString": "positivo"
+          }
+        ],
+        "note": [
+          {
+            "text": "Grupo declarado en la solicitud ficticia. Sin evidencia de examen ni validación de laboratorio."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3b14a665-60a2-52e6-b346-7e626a2a744b",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "identifier": [
+          {
+            "system": "https://trazario.example/uc/id/solicitud",
+            "value": "DEMO-01"
+          }
+        ],
+        "status": "unknown",
+        "intent": "order",
+        "subject": {
+          "reference": "urn:uuid:a1477f3a-a5aa-5457-8d62-e9f343830da4"
+        },
+        "requester": {
+          "reference": "urn:uuid:520ab5cf-ef9e-522c-8b59-6ec6cc110451"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://trazario.example/uc/componente",
+              "code": "globulos_rojos"
+            }
+          ]
+        },
+        "quantityQuantity": {
+          "value": 1,
+          "unit": "unidad"
+        },
+        "extension": [
+          {
+            "url": "https://trazario.example/uc/StructureDefinition/grupo",
+            "valueString": "A+"
+          },
+          {
+            "url": "https://trazario.example/uc/StructureDefinition/resultado-inicial",
+            "valueString": "reservada"
+          },
+          {
+            "url": "https://trazario.example/uc/StructureDefinition/deficit-inicial",
+            "valueInteger": 0
+          }
+        ],
+        "id": "3b14a665-60a2-52e6-b346-7e626a2a744b",
+        "supportingInfo": [
+          {
+            "reference": "urn:uuid:4689d327-8045-5c00-a02e-83fbb9d02056"
+          }
+        ],
+        "note": [
+          {
+            "text": "Resultado original de la reserva: reservada. Consultar estado actual de cada unidad."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d1945595-019a-5f37-8189-939303351dce",
+      "resource": {
+        "resourceType": "BiologicallyDerivedProduct",
+        "id": "d1945595-019a-5f37-8189-939303351dce",
+        "identifier": [
+          {
+            "system": "https://trazario.example/uc/id/unidad",
+            "value": "U-1084"
+          }
+        ],
+        "productCode": {
+          "coding": [
+            {
+              "system": "https://trazario.example/uc/componente",
+              "code": "globulos_rojos"
+            }
+          ]
+        },
+        "status": "unavailable",
+        "quantity": 1,
+        "collection": {
+          "collectedDateTime": "2026-11-04"
+        },
+        "extension": [
+          {
+            "url": "https://trazario.example/uc/StructureDefinition/grupo",
+            "valueString": "A+"
+          },
+          {
+            "url": "https://trazario.example/uc/StructureDefinition/vence",
+            "valueDate": "2026-12-16"
+          },
+          {
+            "url": "https://trazario.example/uc/StructureDefinition/estado",
+            "valueString": "reservada"
+          }
+        ],
+        "request": [
+          {
+            "reference": "urn:uuid:3b14a665-60a2-52e6-b346-7e626a2a744b"
+          }
+        ]
+      }
+    }
+  ]
+}

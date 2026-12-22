@@ -1,0 +1,1487 @@
+{
+  "inicio": {
+    "O-": {
+      "disponibles": 9,
+      "minimo": 10,
+      "bajo": true,
+      "vencen_en_semana": 1,
+      "pedir": 2
+    },
+    "O+": {
+      "disponibles": 30,
+      "minimo": 25,
+      "bajo": false,
+      "vencen_en_semana": 2,
+      "pedir": 0
+    },
+    "A+": {
+      "disponibles": 30,
+      "minimo": 20,
+      "bajo": false,
+      "vencen_en_semana": 5,
+      "pedir": 0
+    },
+    "A-": {
+      "disponibles": 6,
+      "minimo": 8,
+      "bajo": true,
+      "vencen_en_semana": 0,
+      "pedir": 2
+    },
+    "B+": {
+      "disponibles": 7,
+      "minimo": 10,
+      "bajo": true,
+      "vencen_en_semana": 2,
+      "pedir": 5
+    },
+    "B-": {
+      "disponibles": 3,
+      "minimo": 4,
+      "bajo": true,
+      "vencen_en_semana": 1,
+      "pedir": 2
+    },
+    "AB+": {
+      "disponibles": 2,
+      "minimo": 4,
+      "bajo": true,
+      "vencen_en_semana": 0,
+      "pedir": 2
+    },
+    "AB-": {
+      "disponibles": 0,
+      "minimo": 2,
+      "bajo": true,
+      "vencen_en_semana": 0,
+      "pedir": 2
+    }
+  },
+  "incidentes": [
+    {
+      "unidad_id": "U-1053",
+      "deteccion": "2026-12-16T08:00:00",
+      "estado_previo": "disponible",
+      "eliminado_por": null,
+      "eliminado_en": null,
+      "grupo": "A+",
+      "componente": "plaquetas",
+      "vence": "2026-12-15",
+      "causa": "vencimiento",
+      "responsable": null,
+      "causa_investigada": null,
+      "medida": null,
+      "revisada_en": null
+    },
+    {
+      "unidad_id": "U-1061",
+      "deteccion": "2026-12-16T08:00:00",
+      "estado_previo": "disponible",
+      "eliminado_por": null,
+      "eliminado_en": null,
+      "grupo": "A+",
+      "componente": "plaquetas",
+      "vence": "2026-12-13",
+      "causa": "vencimiento",
+      "responsable": null,
+      "causa_investigada": null,
+      "medida": null,
+      "revisada_en": null
+    },
+    {
+      "unidad_id": "U-1105",
+      "deteccion": "2026-12-16T08:00:00",
+      "estado_previo": "disponible",
+      "eliminado_por": null,
+      "eliminado_en": null,
+      "grupo": "O-",
+      "componente": "globulos_rojos",
+      "vence": "2026-12-14",
+      "causa": "vencimiento",
+      "responsable": null,
+      "causa_investigada": null,
+      "medida": null,
+      "revisada_en": null
+    },
+    {
+      "unidad_id": "U-1107",
+      "deteccion": "2026-12-16T08:00:00",
+      "estado_previo": "disponible",
+      "eliminado_por": null,
+      "eliminado_en": null,
+      "grupo": "O+",
+      "componente": "globulos_rojos",
+      "vence": "2026-12-14",
+      "causa": "vencimiento",
+      "responsable": null,
+      "causa_investigada": null,
+      "medida": null,
+      "revisada_en": null
+    },
+    {
+      "unidad_id": "U-1138",
+      "deteccion": "2026-12-16T08:00:00",
+      "estado_previo": "disponible",
+      "eliminado_por": null,
+      "eliminado_en": null,
+      "grupo": "O-",
+      "componente": "globulos_rojos",
+      "vence": "2026-12-15",
+      "causa": "vencimiento",
+      "responsable": null,
+      "causa_investigada": null,
+      "medida": null,
+      "revisada_en": null
+    },
+    {
+      "unidad_id": "U-1140",
+      "deteccion": "2026-12-16T08:00:00",
+      "estado_previo": "disponible",
+      "eliminado_por": null,
+      "eliminado_en": null,
+      "grupo": "A+",
+      "componente": "globulos_rojos",
+      "vence": "2026-12-14",
+      "causa": "vencimiento",
+      "responsable": null,
+      "causa_investigada": null,
+      "medida": null,
+      "revisada_en": null
+    },
+    {
+      "unidad_id": "U-1167",
+      "deteccion": "2026-12-16T08:00:00",
+      "estado_previo": "disponible",
+      "eliminado_por": null,
+      "eliminado_en": null,
+      "grupo": "O-",
+      "componente": "globulos_rojos",
+      "vence": "2026-12-13",
+      "causa": "vencimiento",
+      "responsable": null,
+      "causa_investigada": null,
+      "medida": null,
+      "revisada_en": null
+    },
+    {
+      "unidad_id": "U-1168",
+      "deteccion": "2026-12-16T08:00:00",
+      "estado_previo": "disponible",
+      "eliminado_por": null,
+      "eliminado_en": null,
+      "grupo": "O+",
+      "componente": "plaquetas",
+      "vence": "2026-12-13",
+      "causa": "vencimiento",
+      "responsable": null,
+      "causa_investigada": null,
+      "medida": null,
+      "revisada_en": null
+    },
+    {
+      "unidad_id": "U-1171",
+      "deteccion": "2026-12-16T08:00:00",
+      "estado_previo": "disponible",
+      "eliminado_por": null,
+      "eliminado_en": null,
+      "grupo": "O-",
+      "componente": "globulos_rojos",
+      "vence": "2026-12-14",
+      "causa": "vencimiento",
+      "responsable": null,
+      "causa_investigada": null,
+      "medida": null,
+      "revisada_en": null
+    }
+  ],
+  "conteo": {
+    "reservada": 34,
+    "repetida": 5,
+    "rechazada": 1
+  },
+  "final": {
+    "O-": {
+      "disponibles": 0,
+      "minimo": 10,
+      "bajo": true,
+      "vencen_en_semana": 0,
+      "pedir": 10
+    },
+    "O+": {
+      "disponibles": 19,
+      "minimo": 25,
+      "bajo": true,
+      "vencen_en_semana": 0,
+      "pedir": 6
+    },
+    "A+": {
+      "disponibles": 6,
+      "minimo": 20,
+      "bajo": true,
+      "vencen_en_semana": 0,
+      "pedir": 14
+    },
+    "A-": {
+      "disponibles": 3,
+      "minimo": 8,
+      "bajo": true,
+      "vencen_en_semana": 0,
+      "pedir": 5
+    },
+    "B+": {
+      "disponibles": 2,
+      "minimo": 10,
+      "bajo": true,
+      "vencen_en_semana": 0,
+      "pedir": 8
+    },
+    "B-": {
+      "disponibles": 0,
+      "minimo": 4,
+      "bajo": true,
+      "vencen_en_semana": 0,
+      "pedir": 4
+    },
+    "AB+": {
+      "disponibles": 0,
+      "minimo": 4,
+      "bajo": true,
+      "vencen_en_semana": 0,
+      "pedir": 4
+    },
+    "AB-": {
+      "disponibles": 0,
+      "minimo": 2,
+      "bajo": true,
+      "vencen_en_semana": 0,
+      "pedir": 2
+    }
+  },
+  "rechazos_del_dia": [
+    {
+      "request_id": "REQ-0031",
+      "grupo": "O-",
+      "cantidad": 1,
+      "disponibles_compatibles_al_solicitar": 0,
+      "reservadas": 0,
+      "faltan_al_solicitar": 1,
+      "hora": "2026-12-16T14:12:00"
+    }
+  ],
+  "cambios": [
+    {
+      "evento": 201,
+      "unidad_id": "U-1053",
+      "instante": "2026-12-16T08:00:00",
+      "anterior": "disponible",
+      "nuevo": "descartada",
+      "motivo": "vencimiento",
+      "request_id": null
+    },
+    {
+      "evento": 202,
+      "unidad_id": "U-1061",
+      "instante": "2026-12-16T08:00:00",
+      "anterior": "disponible",
+      "nuevo": "descartada",
+      "motivo": "vencimiento",
+      "request_id": null
+    },
+    {
+      "evento": 203,
+      "unidad_id": "U-1105",
+      "instante": "2026-12-16T08:00:00",
+      "anterior": "disponible",
+      "nuevo": "descartada",
+      "motivo": "vencimiento",
+      "request_id": null
+    },
+    {
+      "evento": 204,
+      "unidad_id": "U-1107",
+      "instante": "2026-12-16T08:00:00",
+      "anterior": "disponible",
+      "nuevo": "descartada",
+      "motivo": "vencimiento",
+      "request_id": null
+    },
+    {
+      "evento": 205,
+      "unidad_id": "U-1138",
+      "instante": "2026-12-16T08:00:00",
+      "anterior": "disponible",
+      "nuevo": "descartada",
+      "motivo": "vencimiento",
+      "request_id": null
+    },
+    {
+      "evento": 206,
+      "unidad_id": "U-1140",
+      "instante": "2026-12-16T08:00:00",
+      "anterior": "disponible",
+      "nuevo": "descartada",
+      "motivo": "vencimiento",
+      "request_id": null
+    },
+    {
+      "evento": 207,
+      "unidad_id": "U-1167",
+      "instante": "2026-12-16T08:00:00",
+      "anterior": "disponible",
+      "nuevo": "descartada",
+      "motivo": "vencimiento",
+      "request_id": null
+    },
+    {
+      "evento": 208,
+      "unidad_id": "U-1168",
+      "instante": "2026-12-16T08:00:00",
+      "anterior": "disponible",
+      "nuevo": "descartada",
+      "motivo": "vencimiento",
+      "request_id": null
+    },
+    {
+      "evento": 209,
+      "unidad_id": "U-1171",
+      "instante": "2026-12-16T08:00:00",
+      "anterior": "disponible",
+      "nuevo": "descartada",
+      "motivo": "vencimiento",
+      "request_id": null
+    },
+    {
+      "evento": 210,
+      "unidad_id": "U-1030",
+      "instante": "2026-12-16T08:12:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0001"
+    },
+    {
+      "evento": 211,
+      "unidad_id": "U-1084",
+      "instante": "2026-12-16T08:24:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0002"
+    },
+    {
+      "evento": 212,
+      "unidad_id": "U-1086",
+      "instante": "2026-12-16T08:36:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0003"
+    },
+    {
+      "evento": 213,
+      "unidad_id": "U-1091",
+      "instante": "2026-12-16T08:36:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0003"
+    },
+    {
+      "evento": 214,
+      "unidad_id": "U-1102",
+      "instante": "2026-12-16T08:48:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0004"
+    },
+    {
+      "evento": 215,
+      "unidad_id": "U-1151",
+      "instante": "2026-12-16T08:48:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0004"
+    },
+    {
+      "evento": 216,
+      "unidad_id": "U-1025",
+      "instante": "2026-12-16T09:00:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0005"
+    },
+    {
+      "evento": 217,
+      "unidad_id": "U-1003",
+      "instante": "2026-12-16T09:12:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0006"
+    },
+    {
+      "evento": 218,
+      "unidad_id": "U-1021",
+      "instante": "2026-12-16T09:24:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0007"
+    },
+    {
+      "evento": 219,
+      "unidad_id": "U-1092",
+      "instante": "2026-12-16T09:24:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0007"
+    },
+    {
+      "evento": 220,
+      "unidad_id": "U-1058",
+      "instante": "2026-12-16T09:36:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0008"
+    },
+    {
+      "evento": 221,
+      "unidad_id": "U-1156",
+      "instante": "2026-12-16T09:36:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0008"
+    },
+    {
+      "evento": 222,
+      "unidad_id": "U-1179",
+      "instante": "2026-12-16T09:48:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0009"
+    },
+    {
+      "evento": 223,
+      "unidad_id": "U-1006",
+      "instante": "2026-12-16T09:48:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0009"
+    },
+    {
+      "evento": 224,
+      "unidad_id": "U-1078",
+      "instante": "2026-12-16T09:48:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0009"
+    },
+    {
+      "evento": 225,
+      "unidad_id": "U-1097",
+      "instante": "2026-12-16T10:00:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0010"
+    },
+    {
+      "evento": 226,
+      "unidad_id": "U-1012",
+      "instante": "2026-12-16T10:00:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0010"
+    },
+    {
+      "evento": 227,
+      "unidad_id": "U-1146",
+      "instante": "2026-12-16T10:12:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0011"
+    },
+    {
+      "evento": 228,
+      "unidad_id": "U-1164",
+      "instante": "2026-12-16T10:12:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0011"
+    },
+    {
+      "evento": 229,
+      "unidad_id": "U-1007",
+      "instante": "2026-12-16T10:24:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0012"
+    },
+    {
+      "evento": 230,
+      "unidad_id": "U-1016",
+      "instante": "2026-12-16T10:36:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0013"
+    },
+    {
+      "evento": 231,
+      "unidad_id": "U-1134",
+      "instante": "2026-12-16T10:48:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0014"
+    },
+    {
+      "evento": 232,
+      "unidad_id": "U-1185",
+      "instante": "2026-12-16T11:00:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0015"
+    },
+    {
+      "evento": 233,
+      "unidad_id": "U-1153",
+      "instante": "2026-12-16T11:12:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0016"
+    },
+    {
+      "evento": 234,
+      "unidad_id": "U-1027",
+      "instante": "2026-12-16T11:12:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0016"
+    },
+    {
+      "evento": 235,
+      "unidad_id": "U-1117",
+      "instante": "2026-12-16T11:12:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0016"
+    },
+    {
+      "evento": 236,
+      "unidad_id": "U-1075",
+      "instante": "2026-12-16T11:24:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0017"
+    },
+    {
+      "evento": 237,
+      "unidad_id": "U-1152",
+      "instante": "2026-12-16T11:36:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0018"
+    },
+    {
+      "evento": 238,
+      "unidad_id": "U-1133",
+      "instante": "2026-12-16T11:48:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0019"
+    },
+    {
+      "evento": 239,
+      "unidad_id": "U-1122",
+      "instante": "2026-12-16T12:00:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0020"
+    },
+    {
+      "evento": 240,
+      "unidad_id": "U-1104",
+      "instante": "2026-12-16T12:12:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0021"
+    },
+    {
+      "evento": 241,
+      "unidad_id": "U-1065",
+      "instante": "2026-12-16T12:12:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0021"
+    },
+    {
+      "evento": 242,
+      "unidad_id": "U-1070",
+      "instante": "2026-12-16T12:12:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0021"
+    },
+    {
+      "evento": 243,
+      "unidad_id": "U-1083",
+      "instante": "2026-12-16T12:24:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0022"
+    },
+    {
+      "evento": 244,
+      "unidad_id": "U-1189",
+      "instante": "2026-12-16T12:24:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0022"
+    },
+    {
+      "evento": 245,
+      "unidad_id": "U-1064",
+      "instante": "2026-12-16T12:36:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0023"
+    },
+    {
+      "evento": 246,
+      "unidad_id": "U-1198",
+      "instante": "2026-12-16T12:36:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0023"
+    },
+    {
+      "evento": 247,
+      "unidad_id": "U-1187",
+      "instante": "2026-12-16T12:48:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0024"
+    },
+    {
+      "evento": 248,
+      "unidad_id": "U-1005",
+      "instante": "2026-12-16T13:00:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0025"
+    },
+    {
+      "evento": 249,
+      "unidad_id": "U-1169",
+      "instante": "2026-12-16T13:00:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0025"
+    },
+    {
+      "evento": 250,
+      "unidad_id": "U-1165",
+      "instante": "2026-12-16T13:12:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0026"
+    },
+    {
+      "evento": 251,
+      "unidad_id": "U-1120",
+      "instante": "2026-12-16T13:12:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0026"
+    },
+    {
+      "evento": 252,
+      "unidad_id": "U-1066",
+      "instante": "2026-12-16T13:24:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0027"
+    },
+    {
+      "evento": 253,
+      "unidad_id": "U-1112",
+      "instante": "2026-12-16T13:36:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0028"
+    },
+    {
+      "evento": 254,
+      "unidad_id": "U-1177",
+      "instante": "2026-12-16T13:48:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0029"
+    },
+    {
+      "evento": 255,
+      "unidad_id": "U-1099",
+      "instante": "2026-12-16T13:48:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0029"
+    },
+    {
+      "evento": 256,
+      "unidad_id": "U-1079",
+      "instante": "2026-12-16T13:48:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0029"
+    },
+    {
+      "evento": 257,
+      "unidad_id": "U-1166",
+      "instante": "2026-12-16T14:00:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0030"
+    },
+    {
+      "evento": 258,
+      "unidad_id": "U-1135",
+      "instante": "2026-12-16T14:00:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0030"
+    },
+    {
+      "evento": 259,
+      "unidad_id": "U-1029",
+      "instante": "2026-12-16T14:00:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0030"
+    },
+    {
+      "evento": 260,
+      "unidad_id": "U-1182",
+      "instante": "2026-12-16T14:24:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0032"
+    },
+    {
+      "evento": 261,
+      "unidad_id": "U-1036",
+      "instante": "2026-12-16T14:24:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0032"
+    },
+    {
+      "evento": 262,
+      "unidad_id": "U-1085",
+      "instante": "2026-12-16T14:36:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0033"
+    },
+    {
+      "evento": 263,
+      "unidad_id": "U-1047",
+      "instante": "2026-12-16T14:36:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0033"
+    },
+    {
+      "evento": 264,
+      "unidad_id": "U-1080",
+      "instante": "2026-12-16T14:48:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0034"
+    },
+    {
+      "evento": 265,
+      "unidad_id": "U-1103",
+      "instante": "2026-12-16T14:48:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0034"
+    },
+    {
+      "evento": 266,
+      "unidad_id": "U-1019",
+      "instante": "2026-12-16T15:00:00",
+      "anterior": "disponible",
+      "nuevo": "reservada",
+      "motivo": "solicitud",
+      "request_id": "REQ-0035"
+    }
+  ],
+  "convocatorias": {
+    "O-": [
+      "D-63",
+      "D-49",
+      "D-57",
+      "D-10",
+      "D-58"
+    ],
+    "O+": [
+      "D-40",
+      "D-24",
+      "D-3",
+      "D-65",
+      "D-35",
+      "D-16",
+      "D-37",
+      "D-51",
+      "D-29",
+      "D-14",
+      "D-60",
+      "D-46",
+      "D-12",
+      "D-18",
+      "D-80",
+      "D-1",
+      "D-50",
+      "D-36",
+      "D-8"
+    ],
+    "A+": [
+      "D-53",
+      "D-17",
+      "D-2",
+      "D-68",
+      "D-72",
+      "D-79",
+      "D-70",
+      "D-77",
+      "D-71",
+      "D-39",
+      "D-7",
+      "D-55"
+    ],
+    "A-": [
+      "D-52",
+      "D-20",
+      "D-43",
+      "D-54"
+    ],
+    "B+": [
+      "D-56"
+    ],
+    "B-": [
+      "D-5",
+      "D-27",
+      "D-33"
+    ],
+    "AB+": [
+      "D-61"
+    ],
+    "AB-": [
+      "D-74"
+    ]
+  },
+  "estados": {
+    "disponible": 60,
+    "reservada": 71,
+    "transfundida": 42,
+    "descartada": 27
+  },
+  "detalle": [
+    {
+      "request_id": "REQ-0001",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 87,
+      "faltan": 0,
+      "unidades": [
+        "U-1030"
+      ],
+      "procesada": "2026-12-16T08:12:00"
+    },
+    {
+      "request_id": "REQ-0002",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 75,
+      "faltan": 0,
+      "unidades": [
+        "U-1084"
+      ],
+      "procesada": "2026-12-16T08:24:00"
+    },
+    {
+      "request_id": "REQ-0003",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 39,
+      "faltan": 0,
+      "unidades": [
+        "U-1086",
+        "U-1091"
+      ],
+      "procesada": "2026-12-16T08:36:00"
+    },
+    {
+      "request_id": "REQ-0004",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 9,
+      "faltan": 0,
+      "unidades": [
+        "U-1102",
+        "U-1151"
+      ],
+      "procesada": "2026-12-16T08:48:00"
+    },
+    {
+      "request_id": "REQ-0004",
+      "estado": "reservada",
+      "repetida": true,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 9,
+      "faltan": 0,
+      "unidades": [
+        "U-1102",
+        "U-1151"
+      ],
+      "procesada": "2026-12-16T08:48:00"
+    },
+    {
+      "request_id": "REQ-0005",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 70,
+      "faltan": 0,
+      "unidades": [
+        "U-1025"
+      ],
+      "procesada": "2026-12-16T09:00:00"
+    },
+    {
+      "request_id": "REQ-0006",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 35,
+      "faltan": 0,
+      "unidades": [
+        "U-1003"
+      ],
+      "procesada": "2026-12-16T09:12:00"
+    },
+    {
+      "request_id": "REQ-0007",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 44,
+      "faltan": 0,
+      "unidades": [
+        "U-1021",
+        "U-1092"
+      ],
+      "procesada": "2026-12-16T09:24:00"
+    },
+    {
+      "request_id": "REQ-0008",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 68,
+      "faltan": 0,
+      "unidades": [
+        "U-1058",
+        "U-1156"
+      ],
+      "procesada": "2026-12-16T09:36:00"
+    },
+    {
+      "request_id": "REQ-0009",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 3,
+      "reservadas": 3,
+      "compatibles": 10,
+      "faltan": 0,
+      "unidades": [
+        "U-1179",
+        "U-1006",
+        "U-1078"
+      ],
+      "procesada": "2026-12-16T09:48:00"
+    },
+    {
+      "request_id": "REQ-0010",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 72,
+      "faltan": 0,
+      "unidades": [
+        "U-1097",
+        "U-1012"
+      ],
+      "procesada": "2026-12-16T10:00:00"
+    },
+    {
+      "request_id": "REQ-0011",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 70,
+      "faltan": 0,
+      "unidades": [
+        "U-1146",
+        "U-1164"
+      ],
+      "procesada": "2026-12-16T10:12:00"
+    },
+    {
+      "request_id": "REQ-0012",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 13,
+      "faltan": 0,
+      "unidades": [
+        "U-1007"
+      ],
+      "procesada": "2026-12-16T10:24:00"
+    },
+    {
+      "request_id": "REQ-0012",
+      "estado": "reservada",
+      "repetida": true,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 13,
+      "faltan": 0,
+      "unidades": [
+        "U-1007"
+      ],
+      "procesada": "2026-12-16T10:24:00"
+    },
+    {
+      "request_id": "REQ-0013",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 34,
+      "faltan": 0,
+      "unidades": [
+        "U-1016"
+      ],
+      "procesada": "2026-12-16T10:36:00"
+    },
+    {
+      "request_id": "REQ-0014",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 33,
+      "faltan": 0,
+      "unidades": [
+        "U-1134"
+      ],
+      "procesada": "2026-12-16T10:48:00"
+    },
+    {
+      "request_id": "REQ-0015",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 60,
+      "faltan": 0,
+      "unidades": [
+        "U-1185"
+      ],
+      "procesada": "2026-12-16T11:00:00"
+    },
+    {
+      "request_id": "REQ-0016",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 3,
+      "reservadas": 3,
+      "compatibles": 59,
+      "faltan": 0,
+      "unidades": [
+        "U-1153",
+        "U-1027",
+        "U-1117"
+      ],
+      "procesada": "2026-12-16T11:12:00"
+    },
+    {
+      "request_id": "REQ-0017",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 32,
+      "faltan": 0,
+      "unidades": [
+        "U-1075"
+      ],
+      "procesada": "2026-12-16T11:24:00"
+    },
+    {
+      "request_id": "REQ-0018",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 55,
+      "faltan": 0,
+      "unidades": [
+        "U-1152"
+      ],
+      "procesada": "2026-12-16T11:36:00"
+    },
+    {
+      "request_id": "REQ-0019",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 12,
+      "faltan": 0,
+      "unidades": [
+        "U-1133"
+      ],
+      "procesada": "2026-12-16T11:48:00"
+    },
+    {
+      "request_id": "REQ-0020",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 11,
+      "faltan": 0,
+      "unidades": [
+        "U-1122"
+      ],
+      "procesada": "2026-12-16T12:00:00"
+    },
+    {
+      "request_id": "REQ-0021",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 3,
+      "reservadas": 3,
+      "compatibles": 52,
+      "faltan": 0,
+      "unidades": [
+        "U-1104",
+        "U-1065",
+        "U-1070"
+      ],
+      "procesada": "2026-12-16T12:12:00"
+    },
+    {
+      "request_id": "REQ-0021",
+      "estado": "reservada",
+      "repetida": true,
+      "solicitadas": 3,
+      "reservadas": 3,
+      "compatibles": 52,
+      "faltan": 0,
+      "unidades": [
+        "U-1104",
+        "U-1065",
+        "U-1070"
+      ],
+      "procesada": "2026-12-16T12:12:00"
+    },
+    {
+      "request_id": "REQ-0022",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 49,
+      "faltan": 0,
+      "unidades": [
+        "U-1083",
+        "U-1189"
+      ],
+      "procesada": "2026-12-16T12:24:00"
+    },
+    {
+      "request_id": "REQ-0023",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 7,
+      "faltan": 0,
+      "unidades": [
+        "U-1064",
+        "U-1198"
+      ],
+      "procesada": "2026-12-16T12:36:00"
+    },
+    {
+      "request_id": "REQ-0024",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 29,
+      "faltan": 0,
+      "unidades": [
+        "U-1187"
+      ],
+      "procesada": "2026-12-16T12:48:00"
+    },
+    {
+      "request_id": "REQ-0025",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 5,
+      "faltan": 0,
+      "unidades": [
+        "U-1005",
+        "U-1169"
+      ],
+      "procesada": "2026-12-16T13:00:00"
+    },
+    {
+      "request_id": "REQ-0026",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 31,
+      "faltan": 0,
+      "unidades": [
+        "U-1165",
+        "U-1120"
+      ],
+      "procesada": "2026-12-16T13:12:00"
+    },
+    {
+      "request_id": "REQ-0027",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 26,
+      "faltan": 0,
+      "unidades": [
+        "U-1066"
+      ],
+      "procesada": "2026-12-16T13:24:00"
+    },
+    {
+      "request_id": "REQ-0028",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 25,
+      "faltan": 0,
+      "unidades": [
+        "U-1112"
+      ],
+      "procesada": "2026-12-16T13:36:00"
+    },
+    {
+      "request_id": "REQ-0029",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 3,
+      "reservadas": 3,
+      "compatibles": 3,
+      "faltan": 0,
+      "unidades": [
+        "U-1177",
+        "U-1099",
+        "U-1079"
+      ],
+      "procesada": "2026-12-16T13:48:00"
+    },
+    {
+      "request_id": "REQ-0029",
+      "estado": "reservada",
+      "repetida": true,
+      "solicitadas": 3,
+      "reservadas": 3,
+      "compatibles": 3,
+      "faltan": 0,
+      "unidades": [
+        "U-1177",
+        "U-1099",
+        "U-1079"
+      ],
+      "procesada": "2026-12-16T13:48:00"
+    },
+    {
+      "request_id": "REQ-0030",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 3,
+      "reservadas": 3,
+      "compatibles": 37,
+      "faltan": 0,
+      "unidades": [
+        "U-1166",
+        "U-1135",
+        "U-1029"
+      ],
+      "procesada": "2026-12-16T14:00:00"
+    },
+    {
+      "request_id": "REQ-0031",
+      "estado": "rechazada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 0,
+      "compatibles": 0,
+      "faltan": 1,
+      "unidades": [],
+      "procesada": "2026-12-16T14:12:00",
+      "motivo": "sin unidades compatibles"
+    },
+    {
+      "request_id": "REQ-0032",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 21,
+      "faltan": 0,
+      "unidades": [
+        "U-1182",
+        "U-1036"
+      ],
+      "procesada": "2026-12-16T14:24:00"
+    },
+    {
+      "request_id": "REQ-0033",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 32,
+      "faltan": 0,
+      "unidades": [
+        "U-1085",
+        "U-1047"
+      ],
+      "procesada": "2026-12-16T14:36:00"
+    },
+    {
+      "request_id": "REQ-0034",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 30,
+      "faltan": 0,
+      "unidades": [
+        "U-1080",
+        "U-1103"
+      ],
+      "procesada": "2026-12-16T14:48:00"
+    },
+    {
+      "request_id": "REQ-0034",
+      "estado": "reservada",
+      "repetida": true,
+      "solicitadas": 2,
+      "reservadas": 2,
+      "compatibles": 30,
+      "faltan": 0,
+      "unidades": [
+        "U-1080",
+        "U-1103"
+      ],
+      "procesada": "2026-12-16T14:48:00"
+    },
+    {
+      "request_id": "REQ-0035",
+      "estado": "reservada",
+      "repetida": false,
+      "solicitadas": 1,
+      "reservadas": 1,
+      "compatibles": 22,
+      "faltan": 0,
+      "unidades": [
+        "U-1019"
+      ],
+      "procesada": "2026-12-16T15:00:00"
+    }
+  ]
+}

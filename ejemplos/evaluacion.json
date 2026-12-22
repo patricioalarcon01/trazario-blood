@@ -1,0 +1,296 @@
+{
+  "criterios": {
+    "aprobados": 7,
+    "total": 7,
+    "resultados": {
+      "CA1": {
+        "criterio": "Primero en vencer",
+        "cumple": true,
+        "esperado": [
+          "U-102"
+        ],
+        "obtenido": [
+          "U-102"
+        ]
+      },
+      "CA2": {
+        "criterio": "Orden de reserva y protección de O−",
+        "cumple": true,
+        "esperado": [
+          "U-302",
+          "U-301",
+          "U-303"
+        ],
+        "obtenido": [
+          "U-302",
+          "U-301",
+          "U-303"
+        ]
+      },
+      "CA3": {
+        "criterio": "Rechazo por incompatibilidad",
+        "cumple": true,
+        "esperado": "rechazada: sin unidades compatibles",
+        "obtenido": "rechazada: sin unidades compatibles"
+      },
+      "CA4": {
+        "criterio": "Vencimientos y alerta",
+        "cumple": true,
+        "esperado": {
+          "rojos": "2026-12-17",
+          "plaquetas": "2026-12-17",
+          "aviso": "vence en 1 día"
+        },
+        "obtenido": {
+          "rojos": "2026-12-17",
+          "plaquetas": "2026-12-17",
+          "aviso": "vence en 1 día"
+        }
+      },
+      "CA5": {
+        "criterio": "Reservas ante dos envíos del mismo pedido",
+        "cumple": true,
+        "esperado": 1,
+        "obtenido": 1
+      },
+      "CA6": {
+        "criterio": "Descarte al evaluar una unidad vencida",
+        "cumple": true,
+        "esperado": [
+          "rechazada",
+          "descartada",
+          "2026-12-13"
+        ],
+        "obtenido": [
+          "rechazada",
+          "descartada",
+          "2026-12-13"
+        ]
+      },
+      "CA7": {
+        "criterio": "Elegibles entre D-10 y D-11",
+        "cumple": true,
+        "esperado": [
+          "D-10"
+        ],
+        "obtenido": [
+          "D-10"
+        ]
+      }
+    }
+  },
+  "defensa": {
+    "grupo": "O-",
+    "solicitadas": 30,
+    "disponibles": 12,
+    "faltan": 18,
+    "reservadas": 0,
+    "estado": "rechazada",
+    "stock_despues": 12,
+    "reintento_detectado": true,
+    "alertas_de_rechazo": 1,
+    "decision": "El hospital puede emitir una solicitud nueva por 12. La disponibilidad se verifica de nuevo."
+  },
+  "simultaneas": {
+    "reservas": 1,
+    "solicitudes": [
+      {
+        "request_id": "A",
+        "estado": "rechazada",
+        "repetida": false,
+        "solicitadas": 1,
+        "reservadas": 0,
+        "compatibles": 0,
+        "faltan": 1,
+        "unidades": [],
+        "procesada": "2026-12-16T08:00:00",
+        "motivo": "sin unidades compatibles"
+      },
+      {
+        "request_id": "B",
+        "estado": "reservada",
+        "repetida": false,
+        "solicitadas": 1,
+        "reservadas": 1,
+        "compatibles": 1,
+        "faltan": 0,
+        "unidades": [
+          "UNICA"
+        ],
+        "procesada": "2026-12-16T08:00:00"
+      }
+    ],
+    "historial": [
+      {
+        "evento": 1,
+        "unidad_id": "UNICA",
+        "instante": "2026-12-16T08:00:00",
+        "anterior": null,
+        "nuevo": "disponible",
+        "motivo": "registro inicial",
+        "request_id": null
+      },
+      {
+        "evento": 2,
+        "unidad_id": "UNICA",
+        "instante": "2026-12-16T08:00:00",
+        "anterior": "disponible",
+        "nuevo": "reservada",
+        "motivo": "solicitud",
+        "request_id": "B"
+      }
+    ]
+  },
+  "lote": {
+    "mensajes": 40,
+    "resultado": {
+      "reservada": 34,
+      "repetida": 5,
+      "rechazada": 1
+    },
+    "unidades_por_estado": {
+      "disponible": 60,
+      "reservada": 71,
+      "transfundida": 42,
+      "descartada": 27
+    },
+    "vencidas_detectadas": 9,
+    "pedir_esta_semana": {
+      "O-": 10,
+      "O+": 6,
+      "A+": 14,
+      "A-": 5,
+      "B+": 8,
+      "B-": 4,
+      "AB+": 4,
+      "AB-": 2
+    },
+    "rechazos": [
+      {
+        "request_id": "REQ-0031",
+        "grupo": "O-",
+        "cantidad": 1,
+        "disponibles_compatibles_al_solicitar": 0,
+        "reservadas": 0,
+        "faltan_al_solicitar": 1,
+        "hora": "2026-12-16T14:12:00"
+      }
+    ],
+    "stock_inicial": {
+      "O-": {
+        "disponibles": 9,
+        "minimo": 10,
+        "bajo": true,
+        "vencen_en_semana": 1,
+        "pedir": 2
+      },
+      "O+": {
+        "disponibles": 30,
+        "minimo": 25,
+        "bajo": false,
+        "vencen_en_semana": 2,
+        "pedir": 0
+      },
+      "A+": {
+        "disponibles": 30,
+        "minimo": 20,
+        "bajo": false,
+        "vencen_en_semana": 5,
+        "pedir": 0
+      },
+      "A-": {
+        "disponibles": 6,
+        "minimo": 8,
+        "bajo": true,
+        "vencen_en_semana": 0,
+        "pedir": 2
+      },
+      "B+": {
+        "disponibles": 7,
+        "minimo": 10,
+        "bajo": true,
+        "vencen_en_semana": 2,
+        "pedir": 5
+      },
+      "B-": {
+        "disponibles": 3,
+        "minimo": 4,
+        "bajo": true,
+        "vencen_en_semana": 1,
+        "pedir": 2
+      },
+      "AB+": {
+        "disponibles": 2,
+        "minimo": 4,
+        "bajo": true,
+        "vencen_en_semana": 0,
+        "pedir": 2
+      },
+      "AB-": {
+        "disponibles": 0,
+        "minimo": 2,
+        "bajo": true,
+        "vencen_en_semana": 0,
+        "pedir": 2
+      }
+    },
+    "stock_al_cierre": {
+      "O-": {
+        "disponibles": 0,
+        "minimo": 10,
+        "bajo": true,
+        "vencen_en_semana": 0,
+        "pedir": 10
+      },
+      "O+": {
+        "disponibles": 19,
+        "minimo": 25,
+        "bajo": true,
+        "vencen_en_semana": 0,
+        "pedir": 6
+      },
+      "A+": {
+        "disponibles": 6,
+        "minimo": 20,
+        "bajo": true,
+        "vencen_en_semana": 0,
+        "pedir": 14
+      },
+      "A-": {
+        "disponibles": 3,
+        "minimo": 8,
+        "bajo": true,
+        "vencen_en_semana": 0,
+        "pedir": 5
+      },
+      "B+": {
+        "disponibles": 2,
+        "minimo": 10,
+        "bajo": true,
+        "vencen_en_semana": 0,
+        "pedir": 8
+      },
+      "B-": {
+        "disponibles": 0,
+        "minimo": 4,
+        "bajo": true,
+        "vencen_en_semana": 0,
+        "pedir": 4
+      },
+      "AB+": {
+        "disponibles": 0,
+        "minimo": 4,
+        "bajo": true,
+        "vencen_en_semana": 0,
+        "pedir": 4
+      },
+      "AB-": {
+        "disponibles": 0,
+        "minimo": 2,
+        "bajo": true,
+        "vencen_en_semana": 0,
+        "pedir": 2
+      }
+    }
+  }
+}

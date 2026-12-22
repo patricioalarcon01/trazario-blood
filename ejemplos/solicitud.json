@@ -1,0 +1,43 @@
+{
+  "resourceType": "ServiceRequest",
+  "identifier": [
+    {
+      "system": "https://trazario.example/uc/id/solicitud",
+      "value": "DEMO-01"
+    }
+  ],
+  "status": "active",
+  "intent": "order",
+  "subject": {
+    "identifier": {
+      "system": "https://trazario.example/uc/id/historia",
+      "value": "PAC-1"
+    },
+    "type": "Patient"
+  },
+  "requester": {
+    "identifier": {
+      "system": "https://trazario.example/uc/id/deis-ficticio",
+      "value": "999003"
+    },
+    "type": "Organization"
+  },
+  "code": {
+    "coding": [
+      {
+        "system": "https://trazario.example/uc/componente",
+        "code": "globulos_rojos"
+      }
+    ]
+  },
+  "quantityQuantity": {
+    "value": 1,
+    "unit": "unidad"
+  },
+  "extension": [
+    {
+      "url": "https://trazario.example/uc/StructureDefinition/grupo",
+      "valueString": "A+"
+    }
+  ]
+}

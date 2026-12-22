@@ -1,0 +1,914 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Trazario Blood • Desafío UC",
+    "description": "**Para revisar la pauta**, abre Evaluación UC y pulsa **Try it out → Execute**. Las cuatro consultas son independientes y repetibles. Los POST de los demás apartados sí guardan cambios. Solo datos ficticios. Fecha de referencia 16-12-2026.",
+    "version": "2.2"
+  },
+  "paths": {
+    "/evaluacion/criterios": {
+      "get": {
+        "tags": [
+          "1 · Evaluación UC · Sin modificar el inventario"
+        ],
+        "summary": "1. Verificar CA1 a CA7",
+        "description": "Ejecuta los casos del archivo oficial y compara lo esperado con lo obtenido.",
+        "operationId": "criterios_evaluacion_criterios_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evaluacion/defensa": {
+      "get": {
+        "tags": [
+          "1 · Evaluación UC · Sin modificar el inventario"
+        ],
+        "summary": "2. Build Day · 30 O− solicitadas y 12 disponibles",
+        "description": "La consulta devuelve 200 al ejecutar la demostración. La reserva simulada se rechaza por déficit de 18.",
+        "operationId": "defensa_evaluacion_defensa_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evaluacion/concurrencia": {
+      "get": {
+        "tags": [
+          "1 · Evaluación UC · Sin modificar el inventario"
+        ],
+        "summary": "3. Dos solicitudes simultáneas por una unidad",
+        "description": "Dos hilos compiten por la misma unidad. Revisa la reserva única y el historial.",
+        "operationId": "simultaneas_evaluacion_concurrencia_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evaluacion/lote": {
+      "get": {
+        "tags": [
+          "1 · Evaluación UC · Sin modificar el inventario"
+        ],
+        "summary": "4. Procesar los 40 mensajes y calcular la reposición semanal",
+        "description": "Se usan los archivos originales de la UC y se muestran los ocho grupos. La base activa queda intacta.",
+        "operationId": "lote_evaluacion_lote_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/donaciones": {
+      "post": {
+        "summary": "Registrar glóbulos rojos · CA4",
+        "operationId": "donar_donaciones_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Donacion"
+              },
+              "example": {
+                "unidad_id": "UC-DEMO-GR",
+                "grupo": "O+",
+                "componente": "globulos_rojos",
+                "fecha_extraccion": "2026-11-05"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de ID, incidente ya registrado o stock insuficiente. Revisa el detalle de la respuesta."
+          }
+        },
+        "description": "Vence el 17-12-2026. Para otra donación cambia unidad_id. DIN y producto son opcionales y deben venir juntos.",
+        "tags": [
+          "2 · Banco de sangre · Base activa"
+        ]
+      }
+    },
+    "/solicitudes": {
+      "post": {
+        "summary": "Reservar glóbulos rojos · CA5",
+        "operationId": "solicitar_solicitudes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pedido"
+              },
+              "example": {
+                "request_id": "UC-DEMO-R",
+                "paciente_id": "PAC-900",
+                "receptor_grupo": "O+",
+                "cantidad": 1
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de ID, incidente ya registrado o stock insuficiente. Revisa el detalle de la respuesta."
+          }
+        },
+        "description": "Ejecuta dos veces sin cambios para verificar repetida=true. La primera reserva requiere stock compatible.",
+        "tags": [
+          "2 · Banco de sangre · Base activa"
+        ]
+      }
+    },
+    "/unidades/{uid}/{accion}": {
+      "post": {
+        "summary": "Accion Unidad",
+        "operationId": "accion_unidad_unidades__uid___accion__post",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Uid"
+            }
+          },
+          {
+            "name": "accion",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "transfundir",
+                "baja"
+              ],
+              "type": "string",
+              "title": "Accion"
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Request Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "2 · Banco de sangre · Base activa"
+        ]
+      }
+    },
+    "/alertas": {
+      "get": {
+        "summary": "Alertas",
+        "operationId": "alertas_alertas_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "2 · Banco de sangre · Base activa"
+        ]
+      }
+    },
+    "/donantes/{grupo}": {
+      "get": {
+        "summary": "Donantes",
+        "operationId": "donantes_donantes__grupo__get",
+        "parameters": [
+          {
+            "name": "grupo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Grupo"
+            },
+            "example": "O-"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "2 · Banco de sangre · Base activa"
+        ]
+      }
+    },
+    "/incidentes/{uid}/investigar": {
+      "post": {
+        "summary": "Registrar una investigación",
+        "operationId": "investigar_incidentes__uid__investigar_post",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Uid"
+            },
+            "example": "U-1105"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Revision"
+              },
+              "example": {
+                "responsable": "TM de prueba",
+                "causa": "Ejemplo simulado de baja rotación",
+                "medida": "Revisar diariamente las unidades próximas a vencer"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de ID, incidente ya registrado o stock insuficiente. Revisa el detalle de la respuesta."
+          }
+        },
+        "description": "Ejemplo ficticio para U-1105. Solo admite una investigación por incidente.",
+        "tags": [
+          "2 · Banco de sangre · Base activa"
+        ]
+      }
+    },
+    "/incidentes/{uid}/confirmar": {
+      "post": {
+        "summary": "Confirmar eliminación física simulada",
+        "operationId": "confirmar_incidentes__uid__confirmar_post",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Uid"
+            },
+            "example": "U-1105"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Confirmacion"
+              },
+              "example": {
+                "responsable": "TM de prueba"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de ID, incidente ya registrado o stock insuficiente. Revisa el detalle de la respuesta."
+          }
+        },
+        "description": "Registra la confirmación una sola vez para el incidente seleccionado.",
+        "tags": [
+          "2 · Banco de sangre · Base activa"
+        ]
+      }
+    },
+    "/unidades": {
+      "get": {
+        "summary": "Unidades",
+        "operationId": "unidades_unidades_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "2 · Banco de sangre · Base activa"
+        ]
+      }
+    },
+    "/historial": {
+      "get": {
+        "summary": "Historial",
+        "operationId": "historial_historial_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "2 · Banco de sangre · Base activa"
+        ]
+      }
+    },
+    "/incidentes": {
+      "get": {
+        "summary": "Incidentes",
+        "operationId": "incidentes_incidentes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "2 · Banco de sangre · Base activa"
+        ]
+      }
+    },
+    "/intercambio/inventario": {
+      "get": {
+        "tags": [
+          "3 · HL7 FHIR R4 · Base activa"
+        ],
+        "summary": "Inventario",
+        "operationId": "inventario_intercambio_inventario_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/intercambio/solicitudes/{rid}": {
+      "get": {
+        "tags": [
+          "3 · HL7 FHIR R4 · Base activa"
+        ],
+        "summary": "Consultar",
+        "operationId": "consultar_intercambio_solicitudes__rid__get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rid"
+            },
+            "example": "UC-FHIR-01"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Ejecuta primero la reserva FHIR de ejemplo."
+      }
+    },
+    "/intercambio/reservas": {
+      "post": {
+        "tags": [
+          "3 · HL7 FHIR R4 · Base activa"
+        ],
+        "summary": "Reservar mediante ServiceRequest",
+        "operationId": "reservar_intercambio_reservas_post",
+        "requestBody": {
+          "content": {
+            "application/fhir+json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Payload",
+                "examples": [
+                  {
+                    "resourceType": "ServiceRequest",
+                    "identifier": [
+                      {
+                        "system": "https://trazario.example/uc/id/solicitud",
+                        "value": "DEMO-01"
+                      }
+                    ],
+                    "status": "active",
+                    "intent": "order",
+                    "subject": {
+                      "identifier": {
+                        "system": "https://trazario.example/uc/id/historia",
+                        "value": "PAC-1"
+                      },
+                      "type": "Patient"
+                    },
+                    "requester": {
+                      "identifier": {
+                        "system": "https://trazario.example/uc/id/deis-ficticio",
+                        "value": "999003"
+                      },
+                      "type": "Organization"
+                    },
+                    "code": {
+                      "coding": [
+                        {
+                          "system": "https://trazario.example/uc/componente",
+                          "code": "globulos_rojos"
+                        }
+                      ]
+                    },
+                    "quantityQuantity": {
+                      "value": 1,
+                      "unit": "unidad"
+                    },
+                    "extension": [
+                      {
+                        "url": "https://trazario.example/uc/StructureDefinition/grupo",
+                        "valueString": "A+"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "example": {
+                "resourceType": "ServiceRequest",
+                "identifier": [
+                  {
+                    "system": "https://trazario.example/uc/id/solicitud",
+                    "value": "UC-FHIR-01"
+                  }
+                ],
+                "status": "active",
+                "intent": "order",
+                "subject": {
+                  "identifier": {
+                    "system": "https://trazario.example/uc/id/historia",
+                    "value": "PAC-901"
+                  },
+                  "type": "Patient"
+                },
+                "requester": {
+                  "identifier": {
+                    "system": "https://trazario.example/uc/id/deis-ficticio",
+                    "value": "999003"
+                  },
+                  "type": "Organization"
+                },
+                "code": {
+                  "coding": [
+                    {
+                      "system": "https://trazario.example/uc/componente",
+                      "code": "globulos_rojos"
+                    }
+                  ]
+                },
+                "quantityQuantity": {
+                  "value": 1,
+                  "unit": "unidad"
+                },
+                "extension": [
+                  {
+                    "url": "https://trazario.example/uc/StructureDefinition/grupo",
+                    "valueString": "A+"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de ID, incidente ya registrado o stock insuficiente. Revisa el detalle de la respuesta."
+          }
+        },
+        "description": "Ejemplo FHIR R4. Requiere stock compatible. Devuelve un Bundle o un OperationOutcome."
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Confirmacion": {
+        "properties": {
+          "responsable": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Responsable"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "responsable"
+        ],
+        "title": "Confirmacion"
+      },
+      "Donacion": {
+        "properties": {
+          "unidad_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Unidad Id"
+          },
+          "grupo": {
+            "type": "string",
+            "title": "Grupo"
+          },
+          "componente": {
+            "type": "string",
+            "enum": [
+              "globulos_rojos",
+              "plaquetas",
+              "plasma"
+            ],
+            "title": "Componente"
+          },
+          "fecha_extraccion": {
+            "type": "string",
+            "format": "date",
+            "title": "Fecha Extraccion"
+          },
+          "donante_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Donante Id"
+          },
+          "din": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Din"
+          },
+          "producto": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Producto"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "unidad_id",
+          "grupo",
+          "componente",
+          "fecha_extraccion"
+        ],
+        "title": "Donacion"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Pedido": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Request Id"
+          },
+          "paciente_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Paciente Id"
+          },
+          "receptor_grupo": {
+            "type": "string",
+            "title": "Receptor Grupo"
+          },
+          "cantidad": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Cantidad"
+          },
+          "componente": {
+            "type": "string",
+            "const": "globulos_rojos",
+            "title": "Componente",
+            "default": "globulos_rojos"
+          },
+          "establecimiento_deis": {
+            "type": "integer",
+            "title": "Establecimiento Deis",
+            "default": 999003
+          },
+          "tipo_identificador": {
+            "type": "integer",
+            "title": "Tipo Identificador",
+            "default": 7
+          },
+          "fecha_hora": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha Hora"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "paciente_id",
+          "receptor_grupo",
+          "cantidad"
+        ],
+        "title": "Pedido"
+      },
+      "Revision": {
+        "properties": {
+          "responsable": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Responsable"
+          },
+          "causa": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Causa"
+          },
+          "medida": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Medida"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "responsable",
+          "causa",
+          "medida"
+        ],
+        "title": "Revision"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

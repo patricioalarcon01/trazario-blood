@@ -1,0 +1,86 @@
+{
+  "pedido": {
+    "request_id": "R30",
+    "receptor_grupo": "O-",
+    "paciente_id": "P1",
+    "cantidad": 30
+  },
+  "http": 409,
+  "respuesta": {
+    "request_id": "R30",
+    "estado": "rechazada",
+    "repetida": false,
+    "solicitadas": 30,
+    "reservadas": 0,
+    "compatibles": 12,
+    "faltan": 18,
+    "unidades": [],
+    "procesada": "2026-12-16T08:00:00",
+    "motivo": "stock compatible insuficiente"
+  },
+  "reintento": {
+    "request_id": "R30",
+    "estado": "rechazada",
+    "repetida": true,
+    "solicitadas": 30,
+    "reservadas": 0,
+    "compatibles": 12,
+    "faltan": 18,
+    "unidades": [],
+    "procesada": "2026-12-16T08:00:00",
+    "motivo": "stock compatible insuficiente"
+  },
+  "cambio_con_mismo_id": {
+    "estado": "conflicto",
+    "motivo": "request_id reutilizado con otros datos"
+  },
+  "stock_tras_rechazo": {
+    "disponibles": 12,
+    "minimo": 10,
+    "bajo": false,
+    "vencen_en_semana": 0,
+    "pedir": 0
+  },
+  "rechazos_del_dia": [
+    {
+      "request_id": "R30",
+      "grupo": "O-",
+      "cantidad": 30,
+      "disponibles_compatibles_al_solicitar": 12,
+      "reservadas": 0,
+      "faltan_al_solicitar": 18,
+      "hora": "2026-12-16T08:00:00"
+    }
+  ],
+  "nuevo_pedido_explicito": {
+    "request_id": "R12",
+    "estado": "reservada",
+    "repetida": false,
+    "solicitadas": 12,
+    "reservadas": 12,
+    "compatibles": 12,
+    "faltan": 0,
+    "unidades": [
+      "UC-00",
+      "UC-01",
+      "UC-02",
+      "UC-03",
+      "UC-04",
+      "UC-05",
+      "UC-06",
+      "UC-07",
+      "UC-08",
+      "UC-09",
+      "UC-10",
+      "UC-11"
+    ],
+    "procesada": "2026-12-16T08:00:00"
+  },
+  "stock_tras_nuevo_pedido": {
+    "disponibles": 0,
+    "minimo": 10,
+    "bajo": true,
+    "vencen_en_semana": 0,
+    "pedir": 10
+  }
+}
