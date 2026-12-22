@@ -1,0 +1,17 @@
+Name                Stmts   Miss Branch BrPart   Cover   Missing
+----------------------------------------------------------------
+alertas.py            119      0     52      0 100.00%
+api.py                180      0     20      1  99.50%   357->356
+banco.py              206      1     84      2  98.97%   44, 128->123
+carga.py               43      1      8      1  96.08%   52
+demo.py                22      0      4      0 100.00%
+evaluacion.py          85      0     16      0 100.00%
+evidencia.py           46      0     32      0 100.00%
+gestion.py             45      0      8      0 100.00%
+identificacion.py      10      0      6      0 100.00%
+intercambio.py        123      0     30      0 100.00%
+laboratorio.py         14      0      0      0 100.00%
+persistencia.py        41      0     12      0 100.00%
+planificacion.py       30      0     12      0 100.00%
+----------------------------------------------------------------
+TOTAL                 964      2    284      4  99.52%

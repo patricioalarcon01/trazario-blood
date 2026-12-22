@@ -1,0 +1,1 @@
+{"motor": "SQLite", "workers": 2, "solicitudes": 50, "unidades_por_solicitud": 9, "disponibles_iniciales": 9, "aceptadas": 1, "rechazadas": 49, "disponibles_finales": 0}

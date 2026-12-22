@@ -1,0 +1,31 @@
+name: trazario-blood
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: trazario
+      POSTGRES_DB: trazario
+      POSTGRES_PASSWORD: ${CLAVE_LOCAL:-solo_demo_uc}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trazario -d trazario"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PUERTO_UC:-8000}:8000"
+    environment:
+      BANCO_DB: postgresql://trazario:${CLAVE_LOCAL:-solo_demo_uc}@db:5432/trazario
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/salud',timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  pgdata:

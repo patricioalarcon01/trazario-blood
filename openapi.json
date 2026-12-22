@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Trazario Blood • Desafío UC",
-    "description": "**Para revisar la pauta**, abre Evaluación UC y pulsa **Try it out → Execute**. Las cuatro consultas son independientes y repetibles. Los POST de los demás apartados sí guardan cambios. Solo datos ficticios. Fecha de referencia 16-12-2026.",
-    "version": "2.2"
+    "description": "**Para revisar la pauta**, abre Evaluación UC y pulsa **Try it out → Execute**. Las cuatro consultas de Evaluación UC son independientes y repetibles. Los POST operativos guardan cambios. Planificación solo simula demanda. Solo datos ficticios. Fecha de referencia 16-12-2026.",
+    "version": "4.0"
   },
   "paths": {
     "/evaluacion/criterios": {
@@ -80,6 +80,224 @@
             "content": {
               "application/json": {
                 "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/indicadores": {
+      "get": {
+        "tags": [
+          "5 · Control de gestión"
+        ],
+        "summary": "Medir servicio, vencimientos y uso de O− en la base activa",
+        "operationId": "metricas_indicadores_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evaluacion/impacto": {
+      "get": {
+        "tags": [
+          "5 · Control de gestión"
+        ],
+        "summary": "Repetir el día UC con una unidad adicional · aislado",
+        "operationId": "comparar_evaluacion_impacto_get",
+        "parameters": [
+          {
+            "name": "grupo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "O-",
+              "title": "Grupo"
+            }
+          },
+          {
+            "name": "extra",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 0,
+              "default": 1,
+              "title": "Extra"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evaluacion/apoyo": {
+      "get": {
+        "tags": [
+          "5 · Control de gestión"
+        ],
+        "summary": "Estimar apoyo entre dos sedes ficticias · aislado",
+        "operationId": "red_evaluacion_apoyo_get",
+        "parameters": [
+          {
+            "name": "pedido",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 30,
+              "title": "Pedido"
+            }
+          },
+          {
+            "name": "local",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 12,
+              "title": "Local"
+            }
+          },
+          {
+            "name": "externo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 20,
+              "title": "Externo"
+            }
+          },
+          {
+            "name": "minimo_externo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 10,
+              "title": "Minimo Externo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/salud": {
+      "get": {
+        "summary": "Comprobar conexión y motor activo",
+        "operationId": "salud_salud_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "tags": [
+          "2 · Banco de sangre · Base activa"
+        ]
+      }
+    },
+    "/planificacion": {
+      "post": {
+        "tags": [
+          "4 · Planificación semanal"
+        ],
+        "summary": "Simular siete días de demanda por grupo",
+        "description": "Ejemplo hipotético editable. No reserva ni genera compras. Los grupos omitidos usan demanda cero.",
+        "operationId": "planificar_planificacion_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Escenario"
+              },
+              "example": {
+                "demanda_semanal": {
+                  "A+": 6,
+                  "A-": 2,
+                  "AB+": 1,
+                  "AB-": 1,
+                  "B+": 3,
+                  "B-": 2,
+                  "O+": 10,
+                  "O-": 4
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
               }
             }
           }
@@ -488,6 +706,166 @@
         ]
       }
     },
+    "/evaluacion/alertas": {
+      "get": {
+        "tags": [
+          "6 · Gestión de alertas"
+        ],
+        "summary": "Demostración aislada · apertura, atención, escalamiento y cierre",
+        "operationId": "ejemplo_alertas_evaluacion_alertas_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/alertas/bandeja": {
+      "get": {
+        "tags": [
+          "6 · Gestión de alertas"
+        ],
+        "summary": "Revisar prioridades, responsables, plazos, indicadores e historial",
+        "operationId": "revisar_alertas_alertas_bandeja_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/alertas/demanda": {
+      "put": {
+        "tags": [
+          "6 · Gestión de alertas"
+        ],
+        "summary": "Reemplazar el supuesto de demanda semanal para las alertas",
+        "description": "Guarda el escenario. Los grupos omitidos tienen demanda cero. Para restablecer usa demanda_semanal vacía.",
+        "operationId": "ajustar_alertas_demanda_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Escenario"
+              },
+              "example": {
+                "demanda_semanal": {
+                  "A+": 6,
+                  "A-": 2,
+                  "AB+": 1,
+                  "AB-": 1,
+                  "B+": 3,
+                  "B-": 2,
+                  "O+": 10,
+                  "O-": 4
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/alertas/{uid}/{accion}": {
+      "put": {
+        "tags": [
+          "6 · Gestión de alertas"
+        ],
+        "summary": "Atender o resolver un aviso de la bandeja activa",
+        "description": "Copia el id desde la bandeja. Solo el responsable asignado puede resolver rechazos y liberaciones. Las demás causas se cierran automáticamente.",
+        "operationId": "gestionar_alertas__uid___accion__put",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Uid"
+            },
+            "example": "stock:O-:1"
+          },
+          {
+            "name": "accion",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "atender",
+                "resolver"
+              ],
+              "type": "string",
+              "title": "Accion"
+            },
+            "example": "atender"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GestionAlerta"
+              },
+              "example": {
+                "nota": "Revisión registrada en el ejercicio",
+                "responsable": "TM-1"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/intercambio/inventario": {
       "get": {
         "tags": [
@@ -768,6 +1146,62 @@
           "fecha_extraccion"
         ],
         "title": "Donacion"
+      },
+      "Escenario": {
+        "properties": {
+          "demanda_semanal": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Demanda Semanal"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "demanda_semanal"
+        ],
+        "title": "Escenario",
+        "example": {
+          "demanda_semanal": {
+            "A+": 6,
+            "A-": 2,
+            "AB+": 1,
+            "AB-": 1,
+            "B+": 3,
+            "B-": 2,
+            "O+": 10,
+            "O-": 4
+          }
+        }
+      },
+      "GestionAlerta": {
+        "properties": {
+          "responsable": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Responsable"
+          },
+          "nota": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Nota"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "responsable",
+          "nota"
+        ],
+        "title": "GestionAlerta",
+        "example": {
+          "nota": "Revisión registrada en el ejercicio",
+          "responsable": "TM-1"
+        }
       },
       "HTTPValidationError": {
         "properties": {

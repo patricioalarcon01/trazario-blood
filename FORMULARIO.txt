@@ -1,0 +1,25 @@
+Trazario Blood
+
+1. Arquitectura y decisiones
+
+El servicio usa Python y FastAPI. Se puede evaluar con SQLite local o con PostgreSQL. Cada reserva aplica compatibilidad ABO/Rh, prioriza el grupo idéntico, después los compatibles distintos de O− y deja O− como última alternativa. En cada nivel se usa primero la unidad que vence antes. El vencimiento tiene prioridad sobre la liberación de reservas a las 24 horas. Los descartes por vencimiento abren un incidente interno con investigación y confirmación de eliminación.
+
+El identificador request_id evita reservar dos veces. PostgreSQL permite que pedidos distintos avancen en paralelo y bloquea las filas seleccionadas en orden estable. Si otra solicitud gana una unidad, el servicio recalcula la selección. La asignación, su historial y la respuesta se confirman juntos.
+
+2. Pruebas y casos límite
+
+El proyecto incluye los archivos originales y la fecha de referencia 16-12-2026. En Swagger, las cuatro consultas de Evaluación UC se pueden ejecutar sin ingresar datos ni cambiar el inventario activo. Los resultados también están guardados en ejemplos/evaluacion.json. Pasaron los 109 casos en SQLite y PostgreSQL, incluidos CA1 a CA7. La cobertura combinada de pruebas y carga alcanzó 99,79 % de líneas y 98,59 % de ramas. Se probaron 100 solicitudes concurrentes sobre una unidad, reintentos, reversión ante fallos y dos procesos de API. Se validó la configuración de Docker Compose y GitHub Actions. Su ejecución en contenedores y en GitHub quedó pendiente en el entorno de preparación.
+
+Si se solicitan 30 unidades O− y solo hay 12, la API responde HTTP 409, informa 18 faltantes y conserva las 12 disponibles. Una cantidad diferente requiere otro request_id y una nueva revisión del stock.
+
+3. Gestión e interoperabilidad
+
+La bandeja prioriza alertas de stock, vencimiento, rechazos, incidentes y liberaciones. Registra atención, responsable y cierre. Escala pendientes dentro del sistema según plazos propuestos para la demo y mide tiempos de respuesta y cumplimiento. GET /evaluacion/alertas permite al jurado probar el ciclo completo sin modificar el inventario. La demanda hipotética se puede guardar para anticipar brechas de siete días.
+
+El lote de 40 mensajes produjo 35 pedidos únicos, 34 atendidos y 5 reintentos. La simulación aislada muestra que una unidad O− adicional al inicio habría permitido atender los 35 pedidos de ese día. Se incluyen indicadores, planificación de siete días y apoyo hipotético entre sedes sin traslados reales. Los escenarios son deterministas. Un día de datos no permite validar un pronóstico semanal.
+
+El intercambio académico usa HL7 FHIR R4 y LOINC. Se validan catálogos N.º 231 y se admiten identificadores opcionales de ISBT 128 y GLN. Los datos son ficticios y el sistema no está validado para uso clínico.
+
+4. Uso de IA
+
+Utilicé ChatGPT y Codex para analizar requisitos, diseñar e implementar la solución, generar y ejecutar pruebas y redactar la documentación. Revisé las reglas del desafío y probé el registro de una donación en Swagger. Al detectar errores con los ejemplos solicité cuerpos válidos y una sección para el jurado. También pedí mostrar la brecha de stock, registrar los vencimientos y evaluar el impacto de cambios en el inventario. La IA intervino en el desarrollo. Las decisiones de reserva se basan en reglas del ejercicio.

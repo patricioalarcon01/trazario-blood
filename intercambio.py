@@ -139,7 +139,7 @@ def leer(r):
             )
             or grupo not in MINIMO
             or type(n) != int
-            or n < 1
+            or not 1 <= n <= 2147483647
         ):
             raise ValueError("Datos de reserva inválidos")
         if r != orden(rid, paciente, grupo, n):

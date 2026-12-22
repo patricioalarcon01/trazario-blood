@@ -271,51 +271,6 @@
   "cambios": [
     {
       "evento": 201,
-      "unidad_id": "U-1053",
-      "instante": "2026-12-16T08:00:00",
-      "anterior": "disponible",
-      "nuevo": "descartada",
-      "motivo": "vencimiento",
-      "request_id": null
-    },
-    {
-      "evento": 202,
-      "unidad_id": "U-1061",
-      "instante": "2026-12-16T08:00:00",
-      "anterior": "disponible",
-      "nuevo": "descartada",
-      "motivo": "vencimiento",
-      "request_id": null
-    },
-    {
-      "evento": 203,
-      "unidad_id": "U-1105",
-      "instante": "2026-12-16T08:00:00",
-      "anterior": "disponible",
-      "nuevo": "descartada",
-      "motivo": "vencimiento",
-      "request_id": null
-    },
-    {
-      "evento": 204,
-      "unidad_id": "U-1107",
-      "instante": "2026-12-16T08:00:00",
-      "anterior": "disponible",
-      "nuevo": "descartada",
-      "motivo": "vencimiento",
-      "request_id": null
-    },
-    {
-      "evento": 205,
-      "unidad_id": "U-1138",
-      "instante": "2026-12-16T08:00:00",
-      "anterior": "disponible",
-      "nuevo": "descartada",
-      "motivo": "vencimiento",
-      "request_id": null
-    },
-    {
-      "evento": 206,
       "unidad_id": "U-1140",
       "instante": "2026-12-16T08:00:00",
       "anterior": "disponible",
@@ -324,7 +279,16 @@
       "request_id": null
     },
     {
-      "evento": 207,
+      "evento": 202,
+      "unidad_id": "U-1107",
+      "instante": "2026-12-16T08:00:00",
+      "anterior": "disponible",
+      "nuevo": "descartada",
+      "motivo": "vencimiento",
+      "request_id": null
+    },
+    {
+      "evento": 203,
       "unidad_id": "U-1167",
       "instante": "2026-12-16T08:00:00",
       "anterior": "disponible",
@@ -333,8 +297,44 @@
       "request_id": null
     },
     {
+      "evento": 204,
+      "unidad_id": "U-1105",
+      "instante": "2026-12-16T08:00:00",
+      "anterior": "disponible",
+      "nuevo": "descartada",
+      "motivo": "vencimiento",
+      "request_id": null
+    },
+    {
+      "evento": 205,
+      "unidad_id": "U-1171",
+      "instante": "2026-12-16T08:00:00",
+      "anterior": "disponible",
+      "nuevo": "descartada",
+      "motivo": "vencimiento",
+      "request_id": null
+    },
+    {
+      "evento": 206,
+      "unidad_id": "U-1138",
+      "instante": "2026-12-16T08:00:00",
+      "anterior": "disponible",
+      "nuevo": "descartada",
+      "motivo": "vencimiento",
+      "request_id": null
+    },
+    {
+      "evento": 207,
+      "unidad_id": "U-1061",
+      "instante": "2026-12-16T08:00:00",
+      "anterior": "disponible",
+      "nuevo": "descartada",
+      "motivo": "vencimiento",
+      "request_id": null
+    },
+    {
       "evento": 208,
-      "unidad_id": "U-1168",
+      "unidad_id": "U-1053",
       "instante": "2026-12-16T08:00:00",
       "anterior": "disponible",
       "nuevo": "descartada",
@@ -343,7 +343,7 @@
     },
     {
       "evento": 209,
-      "unidad_id": "U-1171",
+      "unidad_id": "U-1168",
       "instante": "2026-12-16T08:00:00",
       "anterior": "disponible",
       "nuevo": "descartada",

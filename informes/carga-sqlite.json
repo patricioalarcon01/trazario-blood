@@ -1,0 +1,53 @@
+{
+  "motor": "SQLite",
+  "casos": [
+    {
+      "clientes": 10,
+      "stock": 1,
+      "mismo_id": false,
+      "reservas": 1,
+      "rechazos": 9,
+      "reintentos": 0,
+      "doble_asignacion": 0,
+      "stock_restante": 0,
+      "p50_ms": 10.22,
+      "p95_ms": 79.72
+    },
+    {
+      "clientes": 50,
+      "stock": 30,
+      "mismo_id": false,
+      "reservas": 30,
+      "rechazos": 20,
+      "reintentos": 0,
+      "doble_asignacion": 0,
+      "stock_restante": 0,
+      "p50_ms": 23.57,
+      "p95_ms": 134.53
+    },
+    {
+      "clientes": 100,
+      "stock": 1,
+      "mismo_id": false,
+      "reservas": 1,
+      "rechazos": 99,
+      "reintentos": 0,
+      "doble_asignacion": 0,
+      "stock_restante": 0,
+      "p50_ms": 58.09,
+      "p95_ms": 198.95
+    },
+    {
+      "clientes": 100,
+      "stock": 100,
+      "mismo_id": true,
+      "reservas": 1,
+      "rechazos": 0,
+      "reintentos": 99,
+      "doble_asignacion": 0,
+      "stock_restante": 99,
+      "p50_ms": 33.9,
+      "p95_ms": 111.16
+    }
+  ]
+}

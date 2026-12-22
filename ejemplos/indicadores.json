@@ -1,0 +1,60 @@
+{
+  "corte": "2026-12-16T08:00:00",
+  "alcance": "Acumulado desde la carga. Se cuenta cada solicitud original una vez, incluso si su reserva terminó. Porcentajes sin denominador se muestran como null.",
+  "pedidos_unicos": 0,
+  "pedidos_atendidos": 0,
+  "rechazos": 0,
+  "atencion_pct": null,
+  "unidades_solicitadas": 0,
+  "unidades_asignadas": 0,
+  "sin_asignar": 0,
+  "cobertura_unidades_pct": null,
+  "asignaciones_o_negativo": 0,
+  "o_negativo_a_otros_grupos": 0,
+  "liberaciones_24h": 0,
+  "unidades_registradas": 200,
+  "descartes_por_vencimiento": 9,
+  "vencidas_sobre_registradas_pct": 4.5,
+  "stock_gr": {
+    "O-": {
+      "disponibles": 9,
+      "minimo": 10,
+      "brecha": 1
+    },
+    "O+": {
+      "disponibles": 30,
+      "minimo": 25,
+      "brecha": 0
+    },
+    "A+": {
+      "disponibles": 30,
+      "minimo": 20,
+      "brecha": 0
+    },
+    "A-": {
+      "disponibles": 6,
+      "minimo": 8,
+      "brecha": 2
+    },
+    "B+": {
+      "disponibles": 7,
+      "minimo": 10,
+      "brecha": 3
+    },
+    "B-": {
+      "disponibles": 3,
+      "minimo": 4,
+      "brecha": 1
+    },
+    "AB+": {
+      "disponibles": 2,
+      "minimo": 4,
+      "brecha": 2
+    },
+    "AB-": {
+      "disponibles": 0,
+      "minimo": 2,
+      "brecha": 2
+    }
+  }
+}

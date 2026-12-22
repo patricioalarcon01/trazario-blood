@@ -26,6 +26,7 @@ def test_cuerpos_de_swagger(tmp_path, procesado):
             r = c.post(url, json=media["example"], headers={"Content-Type": tipo})
             respuestas[ruta] = r.status_code
         assert respuestas == {
+            "/planificacion": 200,
             "/donaciones": 201,
             "/solicitudes": 200,
             "/incidentes/{uid}/investigar": 200,

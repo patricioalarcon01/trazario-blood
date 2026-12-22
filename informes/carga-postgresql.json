@@ -1,0 +1,53 @@
+{
+  "motor": "PostgreSQL",
+  "casos": [
+    {
+      "clientes": 10,
+      "stock": 1,
+      "mismo_id": false,
+      "reservas": 1,
+      "rechazos": 9,
+      "reintentos": 0,
+      "doble_asignacion": 0,
+      "stock_restante": 0,
+      "p50_ms": 25.81,
+      "p95_ms": 28.51
+    },
+    {
+      "clientes": 50,
+      "stock": 30,
+      "mismo_id": false,
+      "reservas": 30,
+      "rechazos": 20,
+      "reintentos": 0,
+      "doble_asignacion": 0,
+      "stock_restante": 0,
+      "p50_ms": 322.49,
+      "p95_ms": 398.29
+    },
+    {
+      "clientes": 100,
+      "stock": 1,
+      "mismo_id": false,
+      "reservas": 1,
+      "rechazos": 99,
+      "reintentos": 0,
+      "doble_asignacion": 0,
+      "stock_restante": 0,
+      "p50_ms": 120.46,
+      "p95_ms": 191.67
+    },
+    {
+      "clientes": 100,
+      "stock": 100,
+      "mismo_id": true,
+      "reservas": 1,
+      "rechazos": 0,
+      "reintentos": 99,
+      "doble_asignacion": 0,
+      "stock_restante": 99,
+      "p50_ms": 106.29,
+      "p95_ms": 192.46
+    }
+  ]
+}

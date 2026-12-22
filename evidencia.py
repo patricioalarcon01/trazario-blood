@@ -21,12 +21,39 @@ def referencias(obj):
 
 
 def comprobar(b):
+    if (
+        b.get("resourceType") != "Bundle"
+        or b.get("type") != "collection"
+        or not b.get("entry")
+    ):
+        raise ValueError("Se requiere una colección R4 no vacía")
     validar(b)
     urls = {e["fullUrl"] for e in b["entry"]}
     if len(urls) != len(b["entry"]) or set(referencias(b)) - urls:
         raise ValueError("Referencia rota o duplicada")
     for e in b["entry"]:
-        validar(e["resource"])
+        r = e["resource"]
+        validar(r)
+        if e["fullUrl"] != "urn:uuid:" + r["id"]:
+            raise ValueError("La URL no identifica al recurso")
+        if r["resourceType"] == "Observation":
+            codigos = [r["code"]] + [x["code"] for x in r.get("component", [])]
+            if [x["coding"][0] for x in codigos] != [
+                {"system": "http://loinc.org", "code": c}
+                for c in ("34530-6", "883-9", "10331-7")
+            ]:
+                raise ValueError("Panel ABO/Rh inválido")
+            if r.get("status") != "unknown":
+                raise ValueError(
+                    "El grupo declarado no se puede certificar como examen"
+                )
+        if r["resourceType"] == "BiologicallyDerivedProduct":
+            datos = {x["url"].split("/")[-1]: x for x in r["extension"]}
+            estado = datos["estado"]["valueString"]
+            if r.get("status") != (
+                "available" if estado == "disponible" else "unavailable"
+            ):
+                raise ValueError("Estado de producto inconsistente")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,197 @@
+{
+  "entrada": {
+    "demanda_semanal": {
+      "A+": 6,
+      "A-": 2,
+      "AB+": 1,
+      "AB-": 1,
+      "B+": 3,
+      "B-": 2,
+      "O+": 10,
+      "O-": 4
+    }
+  },
+  "salida": {
+    "fecha": "2026-12-16",
+    "horizonte_dias": 7,
+    "supuesto": "Demanda semanal ingresada por el usuario. Los grupos omitidos tienen demanda cero. Sin sustituciones entre grupos.",
+    "grupos": {
+      "O-": {
+        "disponibles": 9,
+        "reservadas_excluidas": 1,
+        "minimo": 10,
+        "escenarios": {
+          "conservador": {
+            "demanda": 0,
+            "vencen_sin_uso": 1,
+            "pedir": 2
+          },
+          "esperado": {
+            "demanda": 4,
+            "vencen_sin_uso": 0,
+            "pedir": 5
+          },
+          "elevado": {
+            "demanda": 6,
+            "vencen_sin_uso": 0,
+            "pedir": 7
+          }
+        }
+      },
+      "O+": {
+        "disponibles": 30,
+        "reservadas_excluidas": 5,
+        "minimo": 25,
+        "escenarios": {
+          "conservador": {
+            "demanda": 0,
+            "vencen_sin_uso": 2,
+            "pedir": 0
+          },
+          "esperado": {
+            "demanda": 10,
+            "vencen_sin_uso": 0,
+            "pedir": 5
+          },
+          "elevado": {
+            "demanda": 15,
+            "vencen_sin_uso": 0,
+            "pedir": 10
+          }
+        }
+      },
+      "A+": {
+        "disponibles": 30,
+        "reservadas_excluidas": 1,
+        "minimo": 20,
+        "escenarios": {
+          "conservador": {
+            "demanda": 0,
+            "vencen_sin_uso": 5,
+            "pedir": 0
+          },
+          "esperado": {
+            "demanda": 6,
+            "vencen_sin_uso": 1,
+            "pedir": 0
+          },
+          "elevado": {
+            "demanda": 9,
+            "vencen_sin_uso": 0,
+            "pedir": 0
+          }
+        }
+      },
+      "A-": {
+        "disponibles": 6,
+        "reservadas_excluidas": 2,
+        "minimo": 8,
+        "escenarios": {
+          "conservador": {
+            "demanda": 0,
+            "vencen_sin_uso": 0,
+            "pedir": 2
+          },
+          "esperado": {
+            "demanda": 2,
+            "vencen_sin_uso": 0,
+            "pedir": 4
+          },
+          "elevado": {
+            "demanda": 3,
+            "vencen_sin_uso": 0,
+            "pedir": 5
+          }
+        }
+      },
+      "B+": {
+        "disponibles": 7,
+        "reservadas_excluidas": 1,
+        "minimo": 10,
+        "escenarios": {
+          "conservador": {
+            "demanda": 0,
+            "vencen_sin_uso": 2,
+            "pedir": 5
+          },
+          "esperado": {
+            "demanda": 3,
+            "vencen_sin_uso": 0,
+            "pedir": 6
+          },
+          "elevado": {
+            "demanda": 5,
+            "vencen_sin_uso": 0,
+            "pedir": 8
+          }
+        }
+      },
+      "B-": {
+        "disponibles": 3,
+        "reservadas_excluidas": 2,
+        "minimo": 4,
+        "escenarios": {
+          "conservador": {
+            "demanda": 0,
+            "vencen_sin_uso": 1,
+            "pedir": 2
+          },
+          "esperado": {
+            "demanda": 2,
+            "vencen_sin_uso": 0,
+            "pedir": 3
+          },
+          "elevado": {
+            "demanda": 3,
+            "vencen_sin_uso": 0,
+            "pedir": 4
+          }
+        }
+      },
+      "AB+": {
+        "disponibles": 2,
+        "reservadas_excluidas": 2,
+        "minimo": 4,
+        "escenarios": {
+          "conservador": {
+            "demanda": 0,
+            "vencen_sin_uso": 0,
+            "pedir": 2
+          },
+          "esperado": {
+            "demanda": 1,
+            "vencen_sin_uso": 0,
+            "pedir": 3
+          },
+          "elevado": {
+            "demanda": 2,
+            "vencen_sin_uso": 0,
+            "pedir": 4
+          }
+        }
+      },
+      "AB-": {
+        "disponibles": 0,
+        "reservadas_excluidas": 0,
+        "minimo": 2,
+        "escenarios": {
+          "conservador": {
+            "demanda": 0,
+            "vencen_sin_uso": 0,
+            "pedir": 2
+          },
+          "esperado": {
+            "demanda": 1,
+            "vencen_sin_uso": 0,
+            "pedir": 3
+          },
+          "elevado": {
+            "demanda": 2,
+            "vencen_sin_uso": 0,
+            "pedir": 4
+          }
+        }
+      }
+    }
+  }
+}

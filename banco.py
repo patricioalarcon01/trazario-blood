@@ -3,13 +3,13 @@
 import csv
 import json
 import re
-import sqlite3
 from collections import Counter
-from contextlib import closing, contextmanager
+from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from identificacion import validar_par
+from persistencia import SesionPG, sesion
 
 DATOS = Path(__file__).parent / "datos"
 CONFIG = json.loads((DATOS / "umbrales.json").read_text(encoding="utf8"))
@@ -85,7 +85,7 @@ def registrar(
         ),
     )
     db.execute(
-        "INSERT INTO historial VALUES(?,?,NULL,?,?,NULL)",
+        "INSERT INTO historial(unidad_id,instante,anterior,nuevo,motivo,request_id) VALUES(?,?,NULL,?,?,NULL)",
         (unidad_id, t.isoformat(), estado, "registro inicial"),
     )
 
@@ -105,7 +105,7 @@ def cambiar(db, t, u, nuevo, motivo, solicitud=None):
         ),
     )
     db.execute(
-        "INSERT INTO historial VALUES(?,?,?,?,?,?)",
+        "INSERT INTO historial(unidad_id,instante,anterior,nuevo,motivo,request_id) VALUES(?,?,?,?,?,?)",
         (u["unidad_id"], t.isoformat(), u["estado"], nuevo, motivo, rid),
     )
     if motivo == "vencimiento":
@@ -116,8 +116,12 @@ def cambiar(db, t, u, nuevo, motivo, solicitud=None):
 
 
 def revisar(db, t):
+    consulta = """SELECT * FROM unidades WHERE estado IN ('disponible','reservada')
+             AND (vence < ? OR desde <= ?) ORDER BY unidad_id"""
+    if isinstance(db, SesionPG):
+        consulta += " FOR UPDATE"
     for u in db.execute(
-        "SELECT * FROM unidades WHERE estado IN ('disponible','reservada')"
+        consulta, (t.date().isoformat(), (t - timedelta(hours=24)).isoformat())
     ).fetchall():
         if u["vence"] < t.date().isoformat():
             cambiar(db, t, u, "descartada", "vencimiento")
@@ -127,21 +131,38 @@ def revisar(db, t):
             cambiar(db, t, u, "disponible", "reserva caducada")
 
 
+def seleccionar(db, receptor, cantidad):
+    """Espera por la mejor opción en vez de saltarla y consumir O- innecesariamente."""
+    while True:
+        stock = db.execute(
+            "SELECT * FROM unidades WHERE estado='disponible' AND componente=?", (GR,)
+        )
+        opciones = sorted(
+            (u for u in stock if compatible(u["grupo"], receptor)),
+            key=lambda u: prioridad(u, receptor),
+        )
+        if not isinstance(db, SesionPG) or len(opciones) < cantidad:
+            return opciones
+        ids = [u["unidad_id"] for u in opciones[:cantidad]]
+        db.execute("SAVEPOINT seleccion")
+        filas = db.execute(
+            """SELECT unidad_id FROM unidades
+          WHERE unidad_id=ANY(?) AND estado='disponible'
+          ORDER BY unidad_id FOR UPDATE""",
+            (ids,),
+        ).fetchall()
+        if len(filas) == cantidad:
+            db.execute("RELEASE SAVEPOINT seleccion")
+            return opciones
+        # Otra solicitud ganó alguna fila. Liberar el resto y recalcular en READ COMMITTED.
+        db.execute("ROLLBACK TO SAVEPOINT seleccion")
+        db.execute("RELEASE SAVEPOINT seleccion")
+
+
 class Banco:
     def __init__(self, ruta, reloj=lambda: REF, cargar=True):
         self.ruta, self.reloj = ruta, reloj
-        with closing(sqlite3.connect(ruta)) as db:
-            db.executescript("""
-            CREATE TABLE IF NOT EXISTS unidades(unidad_id TEXT PRIMARY KEY, grupo, componente, fecha_extraccion, vence, estado, desde, request_id);
-            CREATE TABLE IF NOT EXISTS historial(unidad_id, instante, anterior, nuevo, motivo, request_id);
-            CREATE TABLE IF NOT EXISTS solicitudes(request_id TEXT PRIMARY KEY, firma, respuesta);
-            CREATE TABLE IF NOT EXISTS incidentes(unidad_id TEXT PRIMARY KEY, deteccion, estado_previo, eliminado_por, eliminado_en);
-            CREATE TABLE IF NOT EXISTS etiquetas(unidad_id TEXT PRIMARY KEY, din TEXT NOT NULL, producto TEXT NOT NULL, UNIQUE(din,producto));
-            CREATE TABLE IF NOT EXISTS aportes(unidad_id TEXT PRIMARY KEY, donante_id TEXT, fecha TEXT);
-            CREATE TABLE IF NOT EXISTS revisiones(unidad_id TEXT PRIMARY KEY, responsable TEXT, causa TEXT, medida TEXT, instante TEXT);
-            CREATE TABLE IF NOT EXISTS meta(clave TEXT PRIMARY KEY);
-            """)
-        with self.transaccion() as (db, t):
+        with self.transaccion(iniciar=True) as (db, t):
             if not db.execute("SELECT 1 FROM meta").fetchone():
                 if cargar:
                     for u in filas("unidades.csv"):
@@ -150,10 +171,8 @@ class Banco:
                 revisar(db, t)
 
     @contextmanager
-    def transaccion(self):
-        with closing(sqlite3.connect(self.ruta, timeout=15)) as db, db:
-            db.row_factory = sqlite3.Row
-            db.execute("BEGIN IMMEDIATE")
+    def transaccion(self, iniciar=False, pedido=None):
+        with sesion(self.ruta, iniciar, pedido) as db:
             t = self.reloj()
             revisar(db, t)
             yield db, t
@@ -222,7 +241,7 @@ class Banco:
                 componente,
             ]
         )
-        with self.transaccion() as (db, t):
+        with self.transaccion(pedido=request_id) as (db, t):
             previa = db.execute(
                 "SELECT * FROM solicitudes WHERE request_id=?", (request_id,)
             ).fetchone()
@@ -235,7 +254,7 @@ class Banco:
                 original = json.loads(previa["respuesta"])
                 if original["estado"] == "reservada":
                     activas = [
-                        r[0]
+                        r["unidad_id"]
                         for r in db.execute(
                             "SELECT unidad_id FROM unidades WHERE request_id=? AND estado='reservada' ORDER BY unidad_id",
                             (request_id,),
@@ -251,14 +270,7 @@ class Banco:
                             "original": original,
                         }
                 return dict(original, repetida=True)
-            stock = db.execute(
-                "SELECT * FROM unidades WHERE estado='disponible' AND componente=?",
-                (GR,),
-            )
-            opciones = sorted(
-                (u for u in stock if compatible(u["grupo"], receptor_grupo)),
-                key=lambda u: prioridad(u, receptor_grupo),
-            )
+            opciones = seleccionar(db, receptor_grupo, cantidad)
             faltan = max(0, cantidad - len(opciones))
             elegidas = [] if faltan else opciones[:cantidad]
             for u in elegidas:
@@ -281,7 +293,7 @@ class Banco:
                     else "stock compatible insuficiente"
                 )
             db.execute(
-                "INSERT INTO solicitudes VALUES(?,?,?)",
+                "INSERT INTO solicitudes(request_id,firma,respuesta) VALUES(?,?,?)",
                 (request_id, firma, json.dumps(r)),
             )
             return r
@@ -311,7 +323,7 @@ class Banco:
             raise ValueError("Revisión incompleta")
         with self.transaccion() as (db, t):
             n = db.execute(
-                """INSERT OR IGNORE INTO revisiones SELECT unidad_id,?,?,?,? FROM incidentes WHERE unidad_id=?""",
+                """INSERT INTO revisiones SELECT unidad_id,?,?,?,? FROM incidentes WHERE unidad_id=? ON CONFLICT(unidad_id) DO NOTHING""",
                 (responsable, causa, medida, t.isoformat(), uid),
             ).rowcount
             return {"registrada": bool(n)}
@@ -328,7 +340,7 @@ class Banco:
 
     def consultar(self, seccion):
         consultas = {
-            "historial": "SELECT rowid AS evento,* FROM historial ORDER BY rowid",
+            "historial": "SELECT rowid AS evento,unidad_id,instante,anterior,nuevo,motivo,request_id FROM historial ORDER BY rowid",
             "unidades": "SELECT * FROM unidades ORDER BY unidad_id",
             "incidentes": "SELECT i.*,u.grupo,u.componente,u.vence,'vencimiento' AS causa  ,r.responsable,r.causa AS causa_investigada,r.medida,r.instante AS revisada_en FROM incidentes i JOIN unidades u USING(unidad_id) LEFT JOIN revisiones r USING(unidad_id) ORDER BY i.unidad_id",
         }
@@ -337,6 +349,9 @@ class Banco:
 
     def alertas(self):
         with self.transaccion() as (db, t):
+            from alertas import sincronizar
+
+            resumen = sincronizar(db, t)
             stock = Counter()
             proximas = []
             expiran = Counter()
@@ -368,16 +383,17 @@ class Banco:
                 for g, m in MINIMO.items()
             }
             pendientes = db.execute(
-                "SELECT count(*) FROM incidentes WHERE eliminado_en IS NULL"
-            ).fetchone()[0]
+                "SELECT count(*) AS n FROM incidentes WHERE eliminado_en IS NULL"
+            ).fetchone()["n"]
             return {
                 "fecha": t.isoformat(),
                 "grupos": plan,
+                "gestion": resumen["indicadores"],
                 "por_vencer": sorted(proximas, key=lambda u: u["dias"]),
                 "incidentes_pendientes": pendientes,
                 "sin_investigar": db.execute(
-                    "SELECT count(*) FROM incidentes WHERE unidad_id NOT IN (SELECT unidad_id FROM revisiones)"
-                ).fetchone()[0],
+                    "SELECT count(*) AS n FROM incidentes WHERE unidad_id NOT IN (SELECT unidad_id FROM revisiones)"
+                ).fetchone()["n"],
                 "rechazos_del_dia": self._rechazos(db, t),
             }
 
@@ -409,17 +425,18 @@ class Banco:
             raise ValueError("Grupo inválido")
         with self.transaccion() as (db, t):
             disponibles = db.execute(
-                "SELECT count(*) FROM unidades WHERE componente=? AND grupo=? AND estado='disponible'",
+                "SELECT count(*) AS n FROM unidades WHERE componente=? AND grupo=? AND estado='disponible'",
                 (GR, grupo),
-            ).fetchone()[0]
+            ).fetchone()["n"]
             if disponibles >= MINIMO[grupo]:
                 return []
             limite = (t.date() - timedelta(days=90)).isoformat()
-            aportes = dict(
-                db.execute(
-                    "SELECT donante_id,max(fecha) FROM aportes GROUP BY donante_id"
+            aportes = {
+                r["donante_id"]: r["ultima"]
+                for r in db.execute(
+                    "SELECT donante_id,max(fecha) AS ultima FROM aportes GROUP BY donante_id"
                 )
-            )
+            }
             elegibles = []
             for d in filas("donantes.csv"):
                 ultima = max(

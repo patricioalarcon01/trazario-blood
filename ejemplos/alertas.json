@@ -1,0 +1,133 @@
+{
+  "inicio": {
+    "id": "rechazo:R30:1",
+    "clave": "rechazo:R30",
+    "episodio": 1,
+    "tipo": "rechazo",
+    "prioridad": "critica",
+    "estado": "pendiente",
+    "inicio": "2026-12-16T08:00:00",
+    "limite": "2026-12-16T08:15:00",
+    "escalada": false,
+    "atendida": null,
+    "responsable": null,
+    "cierre": null,
+    "historial": [
+      {
+        "fecha": "2026-12-16T08:00:00",
+        "accion": "apertura",
+        "responsable": "sistema",
+        "nota": "critica"
+      }
+    ],
+    "detalle": {
+      "grupo": "O-",
+      "solicitadas": 30,
+      "disponibles": 12,
+      "faltan": 18,
+      "ocurrio": "2026-12-16T08:00:00"
+    },
+    "minutos_transcurridos": 0.0,
+    "minutos_primera_atencion": null,
+    "nivel": "critica",
+    "destino": "banco"
+  },
+  "escalada": {
+    "id": "rechazo:R30:1",
+    "clave": "rechazo:R30",
+    "episodio": 1,
+    "tipo": "rechazo",
+    "prioridad": "critica",
+    "estado": "en_gestion",
+    "inicio": "2026-12-16T08:00:00",
+    "limite": "2026-12-16T08:15:00",
+    "escalada": true,
+    "atendida": "2026-12-16T08:05:00",
+    "responsable": "TM-1",
+    "cierre": null,
+    "historial": [
+      {
+        "fecha": "2026-12-16T08:00:00",
+        "accion": "apertura",
+        "responsable": "sistema",
+        "nota": "critica"
+      },
+      {
+        "fecha": "2026-12-16T08:05:00",
+        "accion": "atender",
+        "responsable": "TM-1",
+        "nota": "Se revisa disponibilidad"
+      },
+      {
+        "fecha": "2026-12-16T08:15:00",
+        "accion": "escalada",
+        "responsable": "sistema",
+        "nota": "Requiere revisión de coordinación"
+      }
+    ],
+    "detalle": {
+      "grupo": "O-",
+      "solicitadas": 30,
+      "disponibles": 12,
+      "faltan": 18,
+      "ocurrio": "2026-12-16T08:00:00"
+    },
+    "minutos_transcurridos": 15.0,
+    "minutos_primera_atencion": 5.0,
+    "nivel": "critica",
+    "destino": "coordinacion"
+  },
+  "cierre": {
+    "id": "rechazo:R30:1",
+    "clave": "rechazo:R30",
+    "episodio": 1,
+    "tipo": "rechazo",
+    "prioridad": "critica",
+    "estado": "resuelta",
+    "inicio": "2026-12-16T08:00:00",
+    "limite": "2026-12-16T08:15:00",
+    "escalada": true,
+    "atendida": "2026-12-16T08:05:00",
+    "responsable": "TM-1",
+    "cierre": "2026-12-16T08:20:00",
+    "historial": [
+      {
+        "fecha": "2026-12-16T08:00:00",
+        "accion": "apertura",
+        "responsable": "sistema",
+        "nota": "critica"
+      },
+      {
+        "fecha": "2026-12-16T08:05:00",
+        "accion": "atender",
+        "responsable": "TM-1",
+        "nota": "Se revisa disponibilidad"
+      },
+      {
+        "fecha": "2026-12-16T08:15:00",
+        "accion": "escalada",
+        "responsable": "sistema",
+        "nota": "Requiere revisión de coordinación"
+      },
+      {
+        "fecha": "2026-12-16T08:20:00",
+        "accion": "resuelta",
+        "responsable": "TM-1",
+        "nota": "Déficit comunicado en la simulación. El pedido sigue rechazado."
+      }
+    ],
+    "detalle": {
+      "grupo": "O-",
+      "solicitadas": 30,
+      "disponibles": 12,
+      "faltan": 18,
+      "ocurrio": "2026-12-16T08:00:00"
+    },
+    "cerrada_por": "TM-1",
+    "minutos_transcurridos": 20.0,
+    "minutos_primera_atencion": 5.0,
+    "nivel": "resuelta",
+    "destino": "archivo"
+  },
+  "stock_intacto": 12
+}

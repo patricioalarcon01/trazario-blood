@@ -41,7 +41,7 @@ Para el grupo A+ se separa A como resultado ABO y positivo como Rh. Se usa Obser
 
 ### Identificación y trazabilidad
 
-En POST /donaciones los campos opcionales din y producto deben llegar juntos. Se admite un subconjunto alfanumérico del DIN de 13 caracteres y del código de producto de 8 caracteres, con división incluida. La combinación es única en SQLite. El DIN puede repetirse si cambia el producto completo. La salida usa un identificador compuesto con sistema local. El código solo comprueba formato y unicidad local. No hay lectura de códigos de barras, validación de registros ICCBBA ni asignación de identificadores. Los IDs U- de la UC se conservan.
+En POST /donaciones los campos opcionales din y producto deben llegar juntos. Se admite un subconjunto alfanumérico del DIN de 13 caracteres y del código de producto de 8 caracteres, con división incluida. La combinación es única en ambos motores. El DIN puede repetirse si cambia el producto completo. La salida usa un identificador compuesto con sistema local. El código solo comprueba formato y unicidad local. No hay lectura de códigos de barras, validación de registros ICCBBA ni asignación de identificadores. Los IDs U- de la UC se conservan.
 
 CENTRO_GLN habilita un identificador GS1 de establecimiento en Organization. Se validan 13 dígitos y el dígito verificador módulo 10. No se comprueba la titularidad. La variable queda vacía por defecto. La UC no proporciona GLN, DIN ni códigos de producto ISBT 128. Los identificadores usados en pruebas son sintéticos.
 
@@ -56,3 +56,5 @@ El archivo esquema/fhir.schema.json.zip es el [esquema oficial de HL7 R4](https:
 - [ICCBBA · ISBT 128 and Traceability](https://www.isbtweb.org/static/6627cac9-7d72-4e3b-b3bebffc43b0ac85/f405d190-5ac8-468a-b50db45aaaf55aea/TB-004-ISBT-128-and-Traceability-v110.pdf).
 - [GS1 · Global Location Number](https://ref.gs1.org/glossary/gln) y [distribución de productos biológicos](https://www.gs1.org/docs/gsmp/healthcare/GS1_Biologicals_Guideline.pdf).
 - [Norma 231 y catálogos del ejercicio](datos/CODIGOS_N231.md).
+
+Se comprueban también la coincidencia entre fullUrl e ID, la composición y el estado declarado del panel ABO/Rh y la coherencia entre disponibilidad y estado interno del producto. test_robustez.py incluye casos negativos de colección, referencias, duplicados y semántica local.
