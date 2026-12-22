@@ -1,0 +1,71 @@
+name: Verificar Trazario Blood
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: prueba_ci
+          POSTGRES_DB: ensayo
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d ensayo"
+          --health-interval 3s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: SQLite
+        run: |
+          COVERAGE_FILE=.coverage.sqlite python -m coverage run -m pytest -q
+          COVERAGE_FILE=.coverage.sqlite python -m coverage run --append carga.py > carga-sqlite.json
+          python test_http_manual.py > http-sqlite.json
+      - name: PostgreSQL
+        env:
+          PG_PRUEBAS: postgresql://postgres:prueba_ci@127.0.0.1:5432/ensayo
+        run: |
+          COVERAGE_FILE=.coverage.postgresql python -m coverage run -m pytest -q
+          COVERAGE_FILE=.coverage.postgresql python -m coverage run --append carga.py > carga-postgresql.json
+          python test_http_manual.py > http-postgresql.json
+      - name: Cobertura combinada
+        run: |
+          python -m coverage combine
+          python -m coverage report --fail-under=95
+          python -m coverage json
+          python - <<'PYTHON'
+          import json
+          t = json.load(open("coverage.json"))["totals"]
+          for k, d in [("covered_lines","num_statements"), ("covered_branches","num_branches")]:
+              print(k, t[k], "/", t[d])
+              assert t[d] > 0 and t[k] / t[d] >= 0.95
+          PYTHON
+      - name: Validar y arrancar Compose
+        run: |
+          docker compose config --quiet
+          docker compose up -d --build --wait --wait-timeout 150
+          curl --fail http://localhost:8000/salud | python -c 'import sys,json; assert json.load(sys.stdin)["motor"]=="PostgreSQL"'
+          curl --fail http://localhost:8000/evaluacion/criterios | python -c 'import sys,json; assert json.load(sys.stdin)["aprobados"]==7'
+          curl --fail http://localhost:8000/evaluacion/impacto | python -c 'import sys,json; assert json.load(sys.stdin)["rechazos_evitados_netos"]==1'
+          curl --fail http://localhost:8000/evaluacion/defensa | python -c 'import sys,json; assert json.load(sys.stdin)["faltan"]==18'
+          curl --fail http://localhost:8000/indicadores | python -c 'import sys,json; assert json.load(sys.stdin)["pedidos_unicos"]==0'
+      - name: Inspeccionar fallos de arranque
+        if: failure()
+        run: docker compose ps -a
+      - name: Detener contenedores
+        if: always()
+        run: docker compose down
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultados
+          path: |
+            carga-*.json
+            http-*.json
+            coverage.json
